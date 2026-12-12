@@ -88,3 +88,10 @@ Optional `WATER_REFINE_THIRD=only node work/live-water-refinement-test.cjs` ran 
 
 ### Browser CI setup retry
 Initial run 48967157555 stopped at dependency installation: `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by Playwright 1.51.1. Pin Ubuntu 24.04, use the runner's preinstalled genuine Chrome when available, otherwise install the pinned Chromium build/dependencies. The application had not been launched; no WebGL result was produced by the failed setup.
+
+### Exact live damped CW amplitude audit
+Executed the generated wet-mask and staggered update for seven cases with uniform ports outside the sponge. For temporal phase θ=ω Δt and q=1−Δt·drag, D=exp(iθ/2)−q exp(−iθ/2). Discrete modal axial dispersion uses sin²(kx/2)=sin(θ/2)D/(2i q h Δt²)−sin²(πm/(2W)); modal velocity admittance is 2i q Δt sin(kx/2)/D. DCT transverse mode projection and staggered time/face corrections separate complex directional amplitudes. Verified measured transfer ratios versus the attenuating discrete root, with 0.5% relative complex-error tolerance.
+- Straight, friction 0/.002/.01: forward amplitude per cell 1 / .9989987649 / .9949942781. x70→235 measured amplitudes 1 / .847650776 / .436914278 versus predicted 1 / .847650779 / .436914279. Worst forward error 3.62e-8; backward 9.34e-7 (finite sponge echo separated).
+- Abrupt width, friction .002: x132→250 measured/predicted forward amplitude ratio mode 0 .888491/.888514; mode 2 .807895/.807895. Friction .01: mode 0 .553132/.553132; mode 2 .348009/.348009. Significant mode-2 to fundamental directional amplitude ratios at x132 1.59129 and 1.51464 (not a power share). Worst complex error 2.88e-5.
+- Abrupt shelf, friction .002/.01: fundamental measured ratio .805327/.338028, agrees with prediction; worst error 2.41e-7. Antisymmetric modes negligible for centered symmetric excitation.
+- All seven cases passed. These are uniform-port modal amplitude propagation tests, not proof of scattering convergence or lossy directional power partition: complex admittance permits interference terms in net flux. Live measurements/physics unchanged. Reproduce: `node work/live-water-damped-test.cjs`.

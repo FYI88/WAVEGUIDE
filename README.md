@@ -37,6 +37,7 @@ node work/water-validation-test.cjs
 node work/test-em-numeric-v19.cjs
 node work/live-water-modal-test.cjs
 node work/live-water-refinement-test.cjs
+node work/live-water-damped-test.cjs
 node work/taper-loss-test.cjs
 node work/gpu-eval-test.cjs
 V20_ONLY=1 node work/test.cjs
