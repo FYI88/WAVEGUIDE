@@ -23,3 +23,13 @@ The width case differs substantially from the ideal one-dimensional long-wave pr
 
 - Actual WebGL desktop/mobile rendering and performance (no accessible Chromium in current environment).
 - Full broadband numerical sweep for selected optimizer designs, water-only sweep, finite-conductivity numerical boundary, whole-guide dielectric filling and pulse energy integration.
+
+## v19 verification (2026-12-12)
+
+- The independent 1D reference recovered abrupt width R=11.1178% vs 11.1111% ideal; depth R=8.4447% vs 8.5393%. In the separate 2D bank-resolved reference, abrupt width R=1.5097% at dx=2 vs 1.5049% at dx=1. Port offset 12 gives 1.7144% vs a substantially different value at offset 30. The width result is sensitive to mode content and port position; do not assert one-dimensional equivalence or convergence of the live solver.
+- Live water integrated pulses (abrupt, T=60, amplitude .04, friction .002): straight R=.746%, T=90.191%, A=9.070%, residual −.0107%; shelf R=7.555%, T=81.794%, A=10.664%, residual −.0127%; dry beach R=87.924%, T=0, A=12.084%, residual −.0145%. Width case withheld because backward output energy exceeds 5% of incident energy, even though residual is −.0117%.
+- Actual isolated 8000-step FDTD broadband sweep: cosine, length 150 cells (=85.725 mm), ratio 1.525, design 7.8 GHz, sampled 7–8.2 GHz. All 61 usable under screening; worst S11 −21.6866 dB at 7 GHz vs analytical −21.6918 dB; mean absolute difference .8775 dB. Changed live preset mid-sweep, verified frozen candidate and live configuration remained independent. This is a sampled single-mode result, not global optimizer or convergence proof.
+- Separate modal wall experiment tests: at 8 GHz, a=22.86 mm, b=10.16 mm, L=10 m, load Γ=.5, PEC R=.25/T=.75/A=0; copper R=.12667/T=.53386/A=.33947; representative stainless R=.00314/T=.08410/A=.91275. Each closes to floating-point precision. Smooth thick nonmagnetic wall perturbation only.
+- Homogeneous lossless modal cutoff, propagation, group velocity derivative, and discrete-grid dispersion verification passed.
+- Render diagnostics and motion/quality control tested via DOM mock. Real browser/GPU verification remains unavailable.
+- Prior v18 CI run succeeded. v19 test suite includes an actual frozen numerical sweep.

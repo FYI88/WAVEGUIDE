@@ -10,10 +10,15 @@
 
 - [x] v18 EM analytical broadband matching ranker with variable length/profile grid, curve and ranking CSV, candidate application and three analytical-only prototypes.
 
+- [x] v19 independent FDTD broadband candidate validation, with the selected cosine taper tested at all 61 samples.
+- [x] v19 separate 1D and 2D water reference sweeps (CW, port/width/grid/time/friction), quantitative validation and CSV; not full live-solver convergence certification.
+- [x] v19 live integrated water pulse control-volume budgets with readiness and invalid-state handling.
+- [x] v19 Finite-conductivity uniform TE10 modal propagation with analytical wall heating and closure; lossless homogeneous filled guide dispersion including discrete eigenmode check.
+- [x] v19 render diagnostics, adaptive rendering resolution and reduced camera motion (CPU physics unchanged).
+
 ## Next safe increments (continue in order)
-- [ ] v18.1 numerical validation of selected broadband candidates; water-only design sweep.
-- [ ] Quantitative water grid/time-step refinement; validate port spacing, near-field influence, damping and energy closure. Add integrated pulse energy with arrival windows and unmeasurable/invalid-state handling.
-- [ ] Finite-conductivity wall physics (derive and validate a lossy boundary or modal approximation including energy accounting) and uniform whole-guide dielectric fill (cutoff, source, port decomposition and energy all must change together). Do not substitute an unphysical damping trick or mislabel analytical estimates as numerical results.
+- [ ] Full live water solver convergence and 2D modal decomposition: the independent reference validates sensitivity, not all live scenarios.
+- [ ] Lossy wall FDTD boundary across a taper and numerical whole-guide uniform fill. Modal loss is implemented separately; do not substitute an unphysical damping trick.
 - [ ] Desktop/mobile real WebGL inspection, visual polish, accessibility and performance measurement. Fix any regressions found before claiming visual completion.
 - [ ] Evaluate optional GPU acceleration only after validated CPU reference and equivalence tests; non-linear/dispersive water physics is a separately scoped scientific expansion.
 
