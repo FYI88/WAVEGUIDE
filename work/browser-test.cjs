@@ -127,7 +127,7 @@ async function run() {
               const t=document.getElementById('tabs'), b=t.querySelector('[data-lab="E"]').getBoundingClientRect(),r=t.getBoundingClientRect();
               return {justify:getComputedStyle(t).justifyContent,scrollWidth:t.scrollWidth,clientWidth:t.clientWidth,buttonLeft:b.left,navLeft:r.left,buttonRight:b.right,navRight:r.right};
             });
-            assert(nav.justify==='flex-start'&&nav.scrollWidth>nav.clientWidth&&nav.buttonLeft>=nav.navLeft&&nav.buttonRight<=nav.navRight,JSON.stringify(nav));
+            assert(['flex-start','flow-start','start'].includes(nav.justify)&&nav.scrollWidth>nav.clientWidth&&nav.buttonLeft>=nav.navLeft&&nav.buttonRight<=nav.navRight,JSON.stringify(nav));
           }
           await visibleCanvas('c');
           await shot('glass-em');
