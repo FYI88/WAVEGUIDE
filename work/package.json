@@ -1,0 +1,1 @@
+{"name":"wave-lab-v16-regression-tests","private":true,"version":"16.0.0","description":"DOM/Canvas CPU smoke harness; not a WebGL pixel test.","dependencies":{"@napi-rs/canvas":"0.1.100","linkedom":"0.18.15"}}

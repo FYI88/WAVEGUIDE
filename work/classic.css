@@ -1,0 +1,84 @@
+/* Classic overlay layout: the working model remains full-frame while controls
+   and instruments float over its edges, using the original v15 glass grammar. */
+body.classic-layout{--classic-glass:rgba(10,16,30,.61);--classic-edge:rgba(158,190,240,.22);--classic-shadow:0 12px 38px #0005,inset 0 1px 0 #ffffff0a}
+body.classic-layout #wlframe{inset:0!important;border:0;border-radius:0;box-shadow:none}
+body.classic-layout #wlframe .viewport-title{top:calc(var(--top) + 2px);left:16px}
+body.classic-layout #wlframe .viewport-help{bottom:48px;left:auto;right:16px;gap:16px;flex-direction:column;align-items:flex-end}
+body.classic-layout #tabs{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:var(--classic-glass);border-color:var(--classic-edge);box-shadow:var(--classic-shadow)}
+body.classic-layout #v16status{background:rgba(8,15,28,.72);border-color:var(--classic-edge);backdrop-filter:blur(12px)}
+body.classic-layout #hud,body.classic-layout #labW #w_hud,body.classic-layout #m_hud{inset:auto auto calc(var(--bottom) + 2px) 12px!important;width:min(760px,calc(100vw - 324px))!important;height:auto!important;max-height:min(46vh,390px)!important;padding:9px 12px!important;background:var(--classic-glass)!important;backdrop-filter:blur(18px) saturate(1.45)!important;-webkit-backdrop-filter:blur(18px) saturate(1.45)!important;border:1px solid var(--classic-edge)!important;border-radius:15px!important;box-shadow:var(--classic-shadow)!important;scrollbar-width:thin;z-index:18}
+body.classic-layout.instruments-off #hud,body.classic-layout.instruments-off #labW #w_hud,body.classic-layout.instruments-off #m_hud{width:min(760px,calc(100vw - 24px))!important}
+body.classic-layout #hud>.r,body.classic-layout #labW #w_hud>.r,body.classic-layout #m_hud>.r{margin:7px 0;gap:5px 10px;align-items:center}
+body.classic-layout #hud #views,body.classic-layout #labW #w_hud #w_views,body.classic-layout #m_hud #m_views{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px}
+body.classic-layout #hud .grp,body.classic-layout #w_hud .grp{width:auto;max-width:100%;gap:4px;flex-wrap:wrap}
+body.classic-layout #hud .grp select,body.classic-layout #w_hud .grp select{width:auto;max-width:min(185px,100%)}
+body.classic-layout #hud .grp button,body.classic-layout #w_hud .grp button,body.classic-layout #m_views button{height:28px;padding:0 8px;font-size:11px}
+body.classic-layout #hud .gl,body.classic-layout #w_hud .gl{font-size:9px}
+body.classic-layout #hud label,body.classic-layout #labW #w_hud label,body.classic-layout #m_hud label{flex:1 1 144px;min-width:120px;max-width:100%;padding:2px 0}
+body.classic-layout #hud label input,body.classic-layout #labW #w_hud label input,body.classic-layout #m_hud label input{margin:0}
+body.classic-layout #hud #obsr select{width:auto;max-width:min(185px,100%)}
+body.classic-layout #hud #obsr{padding-top:8px;border-color:var(--classic-edge)}
+body.classic-layout #hud #obs,body.classic-layout #hud #info,body.classic-layout #hud #met,body.classic-layout #hud #rnote{border-color:var(--classic-edge);padding:5px 0}
+body.classic-layout #hud .fold,body.classic-layout #w_hud .fold,body.classic-layout #m_hud .fold{position:sticky;top:0;z-index:1;width:auto;min-width:116px;height:28px;border-radius:999px;padding:0 12px;margin:0;color:#c0d8eb;background:rgba(13,25,42,.9);border-color:var(--classic-edge)}
+body.classic-layout #hud.folded,body.classic-layout #labW #w_hud.folded,body.classic-layout #m_hud.folded{width:auto!important;max-width:220px!important;bottom:calc(var(--bottom) + 2px)!important;height:auto!important;padding:5px!important;overflow:hidden!important}
+body.classic-layout #hud.folded>.r,body.classic-layout #labW #w_hud.folded>.r,body.classic-layout #m_hud.folded>.r,body.classic-layout #hud.folded #views,body.classic-layout #labW #w_hud.folded #w_views,body.classic-layout #m_hud.folded #m_views{display:none}
+body.classic-layout #v16right{top:var(--top);right:12px;left:auto;bottom:auto;width:min(298px,38vw);max-height:calc(100vh - var(--top) - var(--bottom) - 8px);padding:6px;background:var(--classic-glass);border-color:var(--classic-edge);border-radius:15px;box-shadow:var(--classic-shadow);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45)}
+body.classic-layout #v16right #eb{background:rgba(10,16,30,.29);border-color:var(--classic-edge);border-radius:10px;margin:0 0 6px;padding:8px}
+body.classic-layout #v16right #eb .etop{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center}
+body.classic-layout #v16right #eb .edon{width:76px;height:76px}
+body.classic-layout #v16right #eb li .n{font-size:10px}
+body.classic-layout #v16right #eb li .v{font-size:13px}
+body.classic-layout #v16right .vsection{background:rgba(12,22,36,.42);border-color:var(--classic-edge);border-radius:10px;padding:9px;margin:0 0 6px}
+body.classic-layout #v16right .vsection:last-child{margin-bottom:0}
+body.classic-layout.lab-M #m_ins{right:12px!important;top:var(--top)!important;width:min(298px,38vw)!important;z-index:23!important}
+body.classic-layout.lab-M #v16right{top:calc(var(--top) + 250px);padding-top:6px;max-height:calc(100vh - var(--top) - 250px - var(--bottom))}
+body.classic-layout.lab-W #v16right:not(:has(#eb:not([hidden]))){display:none}
+body.classic-layout #lens{top:var(--top)!important;right:12px!important;left:auto!important;width:min(420px,42vw)!important;height:min(210px,27vh)!important}
+body.classic-layout #lp{top:calc(var(--top) + min(210px,27vh) + 8px)!important;right:12px!important;left:auto!important;bottom:auto!important;width:min(420px,42vw)!important;height:auto!important;max-height:calc(100vh - var(--top) - min(210px,27vh) - 8px - var(--bottom))!important;background:var(--classic-glass)!important;backdrop-filter:blur(18px) saturate(1.45);border-color:var(--classic-edge)}
+body.classic-layout.loupe-open #hud,body.classic-layout.loupe-open #labW #w_hud,body.classic-layout.loupe-open #m_hud{width:min(760px,calc(100vw - min(420px,42vw) - 34px))!important}
+body.classic-layout.loupe-open #hud.folded,body.classic-layout.loupe-open #labW #w_hud.folded,body.classic-layout.loupe-open #m_hud.folded{width:auto!important}
+body.classic-layout #cmp{left:12px!important;right:12px!important;top:var(--top)!important;bottom:calc(min(46vh,390px) + var(--bottom) + 14px)!important;z-index:19;background:rgba(5,10,20,.94)}
+body.classic-layout.controls-off #cmp,body.classic-layout:has(#hud.folded) #cmp{bottom:calc(var(--bottom) + 48px)!important}
+body.classic-layout #swp{background:rgba(10,16,30,.94)}
+@media(max-width:800px){
+ body.classic-layout #hud,body.classic-layout #labW #w_hud,body.classic-layout #m_hud,body.classic-layout.loupe-open #hud,body.classic-layout.loupe-open #labW #w_hud,body.classic-layout.loupe-open #m_hud{left:8px!important;bottom:46px!important;width:calc(100vw - 16px)!important;max-height:36vh!important}
+ body.classic-layout #hud.folded,body.classic-layout #labW #w_hud.folded,body.classic-layout #m_hud.folded{bottom:46px!important;width:auto!important}
+ body.classic-layout #v16right{width:min(310px,calc(100vw - 16px));right:8px;max-height:54vh;top:var(--top);padding:5px}
+ body.classic-layout #lens,body.classic-layout #lp{width:min(480px,calc(100vw - 16px))!important;right:8px!important}
+ body.classic-layout #lp{max-height:40vh!important}
+ body.classic-layout.lab-M #m_ins{width:min(290px,calc(100vw - 16px))!important;right:8px!important}
+ body.classic-layout #wlframe .viewport-help{bottom:48px;right:8px;font-size:8px}
+ body.classic-layout #wlframe .viewport-title{font-size:9px;left:8px}
+ body.classic-layout #cmp{left:8px!important;right:8px!important;bottom:calc(36vh + 54px)!important}
+}
+/* Classic float header provides two independent compact controls. */
+#v16inshead{display:none}
+body.classic-layout #v16inshead{display:flex;align-items:center;gap:5px;padding:3px 3px 7px}
+body.classic-layout #v16inshead>span,body.classic-layout #v16inshead>strong{flex:1;font:600 10px var(--font);letter-spacing:.1em;color:#b9cce3;text-transform:uppercase}
+body.classic-layout #v16inshead button{height:24px;padding:0 7px;font-size:11px;border-radius:7px}
+body.classic-layout:not(.classic-tools-open) #v16right #v16em,body.classic-layout:not(.classic-tools-open) #v16right #v16mode-note{display:none}
+body.classic-layout.classic-instruments-min #v16right>*:not(#v16inshead){display:none!important}
+body.classic-layout.classic-instruments-min #v16right #v16inshead{padding-bottom:3px}
+body.classic-layout.classic-instruments-min #v16right{width:max-content;max-width:calc(100vw - 24px)}
+body.classic-layout.lab-M #v16right{top:var(--top);padding-top:6px}
+body.classic-layout.lab-M #m_ins{top:calc(var(--top) + 49px)!important}
+body.classic-layout.lab-M.classic-tools-open #v16right{top:calc(var(--top) + 264px);max-height:calc(100vh - var(--top) - 264px - var(--bottom))}
+body.classic-layout.lab-M.classic-tools-open #m_ins{top:var(--top)!important}
+body.classic-layout.lab-M.classic-instruments-min #m_ins{display:none!important}
+body.classic-layout.lab-M.classic-instruments-min #v16right{top:var(--top)}
+body.classic-layout.lab-W #v16right:not(:has(#eb:not([hidden]))){display:block}
+body.classic-layout.controls-off #wlframe,body.classic-layout.instruments-off #wlframe{inset:0!important}
+/* Keep compact floats out of the open parameter sheet on short/mobile viewports. */
+body.classic-layout #v16inshead button:focus-visible{outline:2px solid #5ee1ff;outline-offset:2px}
+body.classic-layout #v16right #eb.min .etop{display:none}
+body.classic-layout #hud.folded .fold,body.classic-layout #labW #w_hud.folded .fold,body.classic-layout #m_hud.folded .fold{margin:0}
+@media(max-width:800px){
+ body.classic-layout:not(.controls-off) #v16right{max-height:min(54vh,max(120px,calc(100dvh - var(--top) - 36vh - 56px)))}
+ body.classic-layout:not(.controls-off) #lp{max-height:max(94px,calc(100dvh - var(--top) - min(210px,27vh) - 36vh - var(--bottom) - 20px))!important}
+ body.classic-layout.lab-M.classic-tools-open:not(.controls-off) #v16right{max-height:max(92px,calc(100dvh - var(--top) - 264px - 36vh - 50px))}
+ body.classic-layout.classic-instruments-min #v16right{max-height:80px!important}
+ body.classic-layout.lab-E:has(#hud.folded) #v16right,body.classic-layout.lab-W:has(#w_hud.folded) #v16right,body.classic-layout.lab-M:has(#m_hud.folded) #v16right{max-height:54vh}
+ body.classic-layout #tabs{scrollbar-width:thin}
+}
+/* Water has its existing energy HUD, not the EM-only advanced tools. */
+body.classic-layout.lab-W #v16tools{display:none}

@@ -402,14 +402,53 @@ body.classic-layout #hud.folded .fold,body.classic-layout #labW #w_hud.folded .f
 /* Water has its existing energy HUD, not the EM-only advanced tools. */
 body.classic-layout.lab-W #v16tools{display:none}
 
+/* WAVEG v16.2: compact energy telemetry; same live source as the expanded HUD. */
+#v16right #eb .emini{display:none;margin:6px 0 0;gap:7px;flex-wrap:initial;font:11px var(--font)}
+#v16right #eb.min .emini{display:grid}
+#v16right #eb .emini-metrics,#v16modecompact .emini-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#v16right #eb .emini-tile,#v16modecompact .emini-tile{display:flex;min-width:0;flex-direction:column;gap:3px;padding:7px 8px 6px;border:1px solid rgba(145,191,233,.14);background:rgba(6,16,29,.54);border-radius:7px}
+#v16right #eb .emini-tile[data-mini="R"]{border-color:#ff5d733b}
+#v16right #eb .emini-tile[data-mini="T"]{border-color:#35d39a3b}
+#v16right #eb .emini-lab,#v16modecompact .emini-lab{display:flex;align-items:center;justify-content:space-between;gap:4px;font:600 9px var(--font);color:#9fb4cc;letter-spacing:.035em;white-space:nowrap}
+#v16right #eb .emini-lab i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--mini-c)}
+#v16right #eb .emini-tile b,#v16modecompact .emini-tile b{font:650 17px var(--mono);letter-spacing:-.045em;color:var(--mini-c,#d7edff);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v16right #eb .emini-tile b.is-na{color:#7891a8}
+#v16right #eb .emini-track{height:4px;overflow:hidden;display:flex;gap:1px;border-radius:9px;background:rgba(146,170,196,.14)}
+#v16right #eb .emini-track span{height:100%;flex:none;width:0%;background:var(--mini-c);transition:width .17s linear}
+#v16right #eb .emini-sub{display:flex;align-items:center;justify-content:space-between;gap:4px;font:10px var(--mono);font-variant-numeric:tabular-nums;color:#9eb2c8}
+#v16right #eb .emini-sub span{white-space:nowrap}
+#v16right #eb .emini-sub b{font:600 10px var(--mono);color:var(--mini-c)}
+#v16right #eb .emini-state,#v16modecompact .emini-state{font:10px/1.3 var(--font);color:#a9c1d8;display:flex;align-items:center;gap:6px}
+#v16right #eb .emini-state::before,#v16modecompact .emini-state::before{content:'';width:6px;height:6px;border-radius:50%;flex:none;background:#35d39a}
+#v16right #eb .emini-state.wait::before,#v16modecompact .emini-state.wait::before{background:#ffb454}
+#v16right #eb .emini-state.est::before{background:#a78bfa}
+#v16right #eb .emini-state.wait{color:#f3c18e}
+#v16right #eb .emini-state.est{color:#c7b7fb}
+#v16right #v16modecompact{display:none;padding:3px}
+#v16modecompact .emini-tile{--mini-c:#5ee1ff}
+#v16modecompact .emini-state{margin-top:8px}
+/* Panel minimization keeps the mini telemetry visible; focus/Hide still removes the panel. */
+body.classic-layout.classic-instruments-min #v16right{width:min(254px,calc(100vw - 20px));max-height:calc(100vh - var(--top) - var(--bottom) - 12px)!important;padding:7px 9px;background:rgba(9,17,30,.68)}
+body.classic-layout.classic-instruments-min:not(.lab-M) #v16right>#eb{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important}
+body.classic-layout.classic-instruments-min #v16right #eb>.eh,body.classic-layout.classic-instruments-min #v16right #eb>.eb2{display:none!important}
+body.classic-layout.classic-instruments-min #v16right #eb .emini{display:grid!important;margin:3px 0 1px}
+body.classic-layout.lab-M.classic-instruments-min #v16right>#v16modecompact{display:block!important}
+body.classic-layout.lab-M.classic-instruments-min #v16right>#eb{display:none!important}
+body.classic-layout.lab-M.classic-instruments-min #v16right{top:var(--top)!important}
+@media(max-width:800px){body.classic-layout.classic-instruments-min #v16right{width:min(238px,calc(100vw - 16px));max-height:max(120px,calc(100dvh - var(--top) - 36vh - 56px))!important}
+ body.classic-layout.classic-instruments-min.controls-off #v16right{max-height:54vh!important}
+ #v16right #eb .emini-tile b,#v16modecompact .emini-tile b{font-size:15px}
+}
+
 </style>
-</head><body><div id="tabs" role="group" aria-label="Lab"><button data-lab="E" aria-pressed="true">Waveguide (EM)</button><button data-lab="W" aria-pressed="false">Water waves</button><button data-lab="M" aria-pressed="false">Modes 3D</button><button id="gfb" aria-pressed="false">Dashboard</button><button id="tourb" aria-pressed="false">Tour</button><button id="hb" aria-label="Help and shortcuts">?</button><span id="fps" class="chip"></span></div>
+<link rel="icon" href="data:image/webp;base64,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" type="image/webp"><style>#v16brand .mark{overflow:hidden;background:radial-gradient(ellipse at center,#1a3340,#080d14 75%);border:1px solid #51758a;box-shadow:0 0 14px #50c9df29;padding:0}#v16brand .mark img{height:100%;width:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 4px #c2f2ff60)}</style></head><body><div id="tabs" role="group" aria-label="Lab"><button data-lab="E" aria-pressed="true">Waveguide (EM)</button><button data-lab="W" aria-pressed="false">Water waves</button><button data-lab="M" aria-pressed="false">Modes 3D</button><button id="gfb" aria-pressed="false">Dashboard</button><button id="tourb" aria-pressed="false">Tour</button><button id="hb" aria-label="Help and shortcuts">?</button><span id="fps" class="chip"></span></div>
 <script>window.LAB="E"</script>
-<div id="v16brand"><div class="mark" aria-hidden="true">∿</div><div><strong>WAVEG</strong><small id="v16brandmode">GLASS WORKSPACE · V16.1</small></div></div>
+<div id="v16brand"><div class="mark"><img alt="WAVEG emblem" src="data:image/webp;base64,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"></div><div><strong>WAVEG</strong><small id="v16brandmode">GLASS WORKSPACE · V18</small></div></div>
 <div id="wlframe"><div class="viewport-title" id="v16viewtitle">EM · LIVE FDTD</div><div class="viewport-help"><span>Drag to orbit · Scroll to zoom</span><span id="v16viewmode">ELECTROMAGNETIC FIELD</span></div></div>
-<div id="v16status"><span id="v16statusleft"><strong>READY</strong> &nbsp; Initializing the simulation</span><span id="v16statusright">LOCAL SIMULATION · REDUCED 2D MODEL · V16.1</span></div>
+<div id="v16status"><span id="v16statusleft"><strong>READY</strong> &nbsp; Initializing the simulation</span><span id="v16statusright">LOCAL SIMULATION · REDUCED 2D MODEL · V18</span></div>
 <aside id="v16right" aria-label="Instruments">
  <div id="v16inshead"><strong>Instruments</strong><button type="button" id="v16tools" aria-controls="v16em" aria-expanded="false" aria-pressed="false">Tools</button><button type="button" id="v16min" aria-label="Minimize instruments" aria-expanded="true">−</button></div>
+ <div id="v16modecompact" aria-label="Compact mode measurements"><div class="emini-metrics"><div class="emini-tile"><span class="emini-lab">Cutoff f<sub>c</sub></span><b id="v16mfc">—</b></div><div class="emini-tile"><span class="emini-lab">Group v<sub>g</sub></span><b id="v16mvg">—</b></div></div><div class="emini-state" id="v16mstate">Analytical mode</div></div>
  <div id="v16em">
   <section class="vsection" id="v16render"><h3>Viewport controls <span class="accent">3D</span></h3>
    <div class="btns"><button id="v16glow" aria-pressed="true">Field glow</button><button id="v16grid" aria-pressed="true">Grid</button><button id="v16scale" aria-pressed="false" title="Use the physical WR-90 height and scale height proportionally with width">True height</button></div>
@@ -454,7 +493,7 @@ body.classic-layout.lab-W #v16tools{display:none}
  <section class="vsection" id="v16mode-note"><h3>Dispersion analysis</h3><p>Analytical mode view: compare phase and group velocity or explore cutoff. Open Dashboard for the full set of curves.</p></section>
 </aside>
 
-<script>/* WAVEG v16.1 — two interchangeable workspaces, one live simulation. */
+<script>/* WAVEG v16.2 — two interchangeable workspaces, one live simulation. */
 (()=>{const $=id=>document.getElementById(id);
 const tabs=$('tabs'),body=document.body,frame=$('wlframe'),KEY='waveg.workspace.v1';
 const btn=(id,label,help)=>{const b=document.createElement('button');b.id=id;b.textContent=label;b.title=help||label;b.setAttribute('aria-pressed','false');tabs.insertBefore(b,$('gfb'));return b};
@@ -479,8 +518,8 @@ function sync(){const {left,right}=visible(),classic=pref.layout==='classic';
  controls.textContent=classic?'Parameters':'Controls';controls.setAttribute('aria-pressed',left);instruments.setAttribute('aria-pressed',right);focus.setAttribute('aria-pressed',focused);
  tools.textContent=pref.tools?'Less':'Tools';tools.setAttribute('aria-expanded',String(classic&&pref.tools&&!pref.minimized));tools.setAttribute('aria-pressed',String(classic&&pref.tools&&!pref.minimized));
  min.textContent=pref.minimized?'+':'−';min.title=pref.minimized?'Expand instruments':'Minimize instruments';min.setAttribute('aria-label',min.title);min.setAttribute('aria-expanded',String(!pref.minimized));
- $('v16brandmode').textContent=classic?'GLASS WORKSPACE · V16.1':'ENGINEERING WORKBENCH · V16.1';
- store();
+ $('v16brandmode').textContent=classic?'GLASS WORKSPACE · V18':'ENGINEERING WORKBENCH · V18';
+ store();if(window.EBHUD)window.EBHUD.draw();
 }
 function setLayout(name){if(name!=='classic'&&name!=='docked')return;pref.layout=name;sync()}
 glass.onclick=()=>setLayout('classic');workbench.onclick=()=>setLayout('docked');
@@ -501,7 +540,7 @@ function scissor(renderer,r=rect){renderer.setViewport(r.left,innerHeight-r.bott
 function draw(renderer,scene,cam){prepare(cam);renderer.setRenderTarget(null);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);renderer.setClearColor(0x080e18,1);renderer.clear(true,true,true);scissor(renderer);renderer.render(scene,cam);renderer.setScissorTest(false)}
 function project(v,el){const r=rect;if(v.z>1||v.z< -1||Math.abs(v.x)>.98||Math.abs(v.y)>.93){el.style.display='none';return}el.style.display='block';el.style.left=(r.left+(v.x*.5+.5)*r.width)+'px';el.style.top=(r.top+(1-(v.y*.5+.5))*r.height)+'px'}
 function lab(){const l=window.LAB||'E';body.classList.remove('lab-E','lab-W','lab-M');body.classList.add('lab-'+l);$('v16viewtitle').textContent=l==='E'?'EM · LIVE FDTD':l==='W'?'WATER · SHALLOW-WATER SOLVER':'MODES · ANALYTICAL';
- $('v16viewmode').textContent=l==='E'?'ELECTROMAGNETIC FIELD':l==='W'?'LINEAR WAVES':'DISPERSION';}
+ $('v16viewmode').textContent=l==='E'?'ELECTROMAGNETIC FIELD':l==='W'?'LINEAR WAVES':'DISPERSION';if(window.EBHUD)window.EBHUD.draw();}
 function showInstruments(expandTools=false){focused=false;current().right=true;if(pref.layout==='docked'&&innerWidth<=800)current().left=false;if(pref.layout==='classic'){pref.minimized=false;if(expandTools)pref.tools=true}sync()}
 function attach(){const eb=$('eb'),head=$('v16inshead');if(eb&&eb.parentNode!==dock)dock.insertBefore(eb,head.nextSibling);lab();tabs.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',lab));
  const loupe=$('o_lp');if(loupe)loupe.addEventListener('click',()=>{if(loupe.getAttribute('aria-pressed')==='true')showInstruments()});
@@ -564,7 +603,7 @@ return{nice,fmt,vf,fit,stats,mono,chart,rr,clamp}})();
 </script>
 <div id="labE">
 <canvas id="c" aria-label="3D waveguide with simulated electromagnetic wave. Drag to orbit, scroll to zoom."></canvas>
-<header><h1>Waveguide Transition Lab</h1><small>TE₁₀ mode · H-plane FDTD · WR-90 → WR-137 · v16.1 · bilan d'énergie R / T / A / S · plaque à pertes</small></header>
+<header><h1>Waveguide Transition Lab</h1><small>TE₁₀ mode · H-plane FDTD · WR-90 → WR-137 · v18 · bilan d'énergie R / T / A / S · plaque à pertes</small></header>
 <div id="err">Could not load the 3D engine.</div>
 <div id="rl"></div><div id="rmx" class="rtag"></div><div id="rmn" class="rtag"></div>
 <section id="hud">
@@ -584,7 +623,7 @@ return{nice,fmt,vf,fit,stats,mono,chart,rr,clamp}})();
   <label>Field height <b id="vG"></b><input id="G" type="range" min="0.3" max="2.2" step="0.05" value="1"></label>
   <label>Speed <b id="vS"></b><input id="S" type="range" min="1" max="14" value="6"></label>
  </div>
- <div class="r" id="obsr"><select id="gsel" aria-label="Guide type"><option value="rect">Rectangular (TE₁₀)</option><option value="circ">Circular (TM₀₁)</option></select><button id="o_sl" aria-pressed="false">Dielectric slab</button><label>εr <b id="o_ve"></b><input id="o_er" type="range" min="1.2" max="6" step=".1" value="2.2"></label><label>Slab length <b id="o_vd"></b><input id="o_dl" type="range" min="4" max="80" value="30"></label><label>Slab loss σ <b id="o_vs"></b><input id="o_sg" type="range" min="0" max=".15" step=".005" value="0"></label><button id="o_ir" aria-pressed="false">Iris</button><label>Aperture <b id="o_vi"></b><input id="o_ia" type="range" min="4" max="19" value="10"></label><button id="o_sw">S-parameters</button><button id="o_pb" aria-pressed="false">Probe</button><button id="o_lp" aria-pressed="false">Loupe</button><label>Position <b id="o_vp"></b><input id="o_pr" type="range" min="50" max="320" value="100"></label></div><div id="obs"></div>
+ <div class="r" id="obsr"><select id="gsel" aria-label="Guide type"><option value="rect">Rectangular (TE₁₀)</option><option value="circ">Circular (TM₀₁)</option></select><button id="o_sl" aria-pressed="false">Dielectric slab</button><label>εr <b id="o_ve"></b><input id="o_er" type="range" min="1.2" max="6" step=".01" value="2.2"></label><label>Slab length <b id="o_vd"></b><input id="o_dl" type="range" min="4" max="80" value="30"></label><label>Slab loss σ <b id="o_vs"></b><input id="o_sg" type="range" min="0" max=".15" step="any" value="0"></label><button id="o_ir" aria-pressed="false">Iris</button><label>Aperture <b id="o_vi"></b><input id="o_ia" type="range" min="4" max="19" value="10"></label><button id="o_sw">S-parameters</button><button id="o_pb" aria-pressed="false">Probe</button><button id="o_lp" aria-pressed="false">Loupe</button><label>Position <b id="o_vp"></b><input id="o_pr" type="range" min="50" max="320" value="100"></label></div><div id="obs"></div>
 <div id="info"></div><div id="rnote"></div><div id="met"></div>
 </section>
 <section id="cmp" hidden><h2>Field maps: same source, same frequency, five transitions (blue/orange = Ez sign; particles: yellow = forward wave, pink = reflected wave, brightness = local amplitude, speed = group velocity; Boost enlarges the pink share ×4)</h2><div class="g" id="hm"></div><h2>Fibre-optic view: photons zig-zagging through each transition (ray model; yellow = forward, pink = turned back)</h2><div class="g" id="ph"></div><h2>Measurements and theory</h2><div class="g" id="ch"></div></section>
@@ -603,7 +642,7 @@ return{nice,fmt,vf,fit,stats,mono,chart,rr,clamp}})();
 <section id="w_hud">
  <div class="r" id="w_views" role="group" aria-label="View">
   <button data-v="orbit" aria-pressed="true">Orbit</button><button data-v="top" aria-pressed="false">Top</button><button data-v="side" aria-pressed="false">Side</button><button data-v="water" aria-pressed="false">Water level</button>
-  <select id="w_sc" aria-label="Scenario"><option value="width">Narrow → wide channel</option><option value="shelf">Deep → shallow channel</option><option value="beach">Lake → beach</option></select>
+  <select id="w_sc" aria-label="Scenario"><option value="straight">Uniform channel reference</option><option value="width">Narrow → wide channel</option><option value="shelf">Deep → shallow channel</option><option value="beach">Lake → beach</option></select>
   <select id="w_prof" aria-label="Transition profile"><option value="abrupt">Abrupt</option><option value="lin">Linear</option><option value="cos" selected>Smooth (cosine)</option></select>
   <select id="w_mode" aria-label="Waves"><option value="pulse">Wave packet</option><option value="cw" selected>Continuous waves</option></select>
  </div>
@@ -613,10 +652,10 @@ return{nice,fmt,vf,fit,stats,mono,chart,rr,clamp}})();
   <label>Wave period <b id="w_vT"></b><input id="w_T" type="range" min="40" max="100" value="60"></label>
  </div>
  <div class="r">
-  <label>Wave height <b id="w_vG"></b><input id="w_G" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+  <label>Visual height <b id="w_vG"></b><input id="w_G" type="range" min="0.5" max="3" step="0.1" value="1"></label>
   <label>Speed <b id="w_vS"></b><input id="w_S" type="range" min="1" max="10" value="3"></label>
  </div>
- <div id="w_info"></div><div id="w_met"></div>
+ <div id="w_info"></div><div id="w_met"></div><button id="w_workbench" aria-expanded="false">Field explorer &amp; experiment controls</button>
 </section>
 </div>
 <script>
@@ -4481,7 +4520,7 @@ function buildTube(){
  for(const e of[0,NX]){const w=(P.circ?we(hw(e)):hw(e))*S,h=P.circ?w:hv(e),ow=w+T+.16,oh=h+T+.16,s=new THREE.Shape();
   if(P.circ){s.absarc(0,0,ow,0,Math.PI*2,false);const hole=new THREE.Path();hole.absarc(0,0,w,0,Math.PI*2,true);s.holes.push(hole)}else{s.moveTo(-ow,-oh);s.lineTo(ow,-oh);s.lineTo(ow,oh);s.lineTo(-ow,oh);const hole=new THREE.Path();hole.moveTo(-w,-h);hole.lineTo(-w,h);hole.lineTo(w,h);hole.lineTo(w,-h);s.holes.push(hole)}
   const fg=new THREE.ExtrudeGeometry(s,{depth:.09,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:2});fg.rotateY(Math.PI/2);boxUV(fg);const fm=new THREE.Mesh(fg,flangeMat);fm.position.x=X(e)-.045;tube.add(fm);boltRing(e,ow,oh)}
- if(P.slOn){const x0=X(slX()),x1=X(slX()+P.dl),b=new THREE.Mesh(P.circ?new THREE.CylinderGeometry(we(hw(slX()))*S,we(hw(slX()))*S,x1-x0,40).rotateZ(Math.PI/2):new THREE.BoxGeometry(x1-x0,hv(slX())*1.9,hw(slX()+P.dl/2)*S*2),new THREE.MeshPhongMaterial({color:0x6fb6ff,transparent:true,opacity:.22,depthWrite:false}));b.position.set((x0+x1)/2,0,0);tube.add(b)}
+ if(P.slOn){const x0=X(slX()),x1=X(slX()+P.dl),b=new THREE.Mesh(P.circ?new THREE.CylinderGeometry(we(hw(slX()))*S,we(hw(slX()))*S,x1-x0,40).rotateZ(Math.PI/2):new THREE.BoxGeometry(x1-x0,hv(slX())*1.9,hw(slX()+P.dl/2)*S*2),new THREE.MeshPhongMaterial({color:0x6fb6ff,transparent:true,opacity:.22,depthWrite:false}));b.name='v17-dielectric';b.position.set((x0+x1)/2,0,0);tube.add(b)}
  if(P.irOn&&P.circ){const w=we(hw(XI))*S,ap=P.ia*S;if(ap<w){const rg=new THREE.RingGeometry(ap,w,48).rotateY(Math.PI/2);boxUV(rg);const pl=new THREE.Mesh(rg,flangeMat.clone());pl.material.side=THREE.DoubleSide;pl.position.set(X(XI+1),0,0);tube.add(pl)}}
  if(P.irOn&&!P.circ){const w=hw(XI)*S,ap=P.ia*S;if(ap<w)for(const sg of[-1,1]){const pl=new THREE.Mesh(boxUV(new THREE.BoxGeometry(2*S,hv(XI)*2,w-ap)),flangeMat);pl.position.set(X(XI+1),0,sg*(ap+(w-ap)/2));tube.add(pl)}}
  sc.add(tube)}
@@ -4522,7 +4561,7 @@ function meter(){const m=$('met');if(!P.cw){m.textContent='Switch the source to 
 // ---- render modes: field / water / particles / photons / reflected only
 let rmode='field',lastRp=0;const XM3=NX-125,BB=new Float32Array(N);
 const spr=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-const wmesh=new THREE.Mesh(fg,new THREE.ShaderMaterial({uniforms:{uT:U.uT,uD:U.uD},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+const wmesh=new THREE.Mesh(fg,new THREE.ShaderMaterial({uniforms:{uT:U.uT,uD:U.uD},transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{foamOn:{value:1}},
 vertexShader:`uniform sampler2D uT;uniform float uD;varying vec2 vUv;varying float vE;varying vec3 vW;
 void main(){vUv=uv;vec4 t=texture2D(uT,uv);vE=(t.r*255.-128.)/127.*step(.5,t.g);vec3 p=position;p.y+=vE*uD*1.2;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
 fragmentShader:`uniform sampler2D uT;uniform float uD;varying vec2 vUv;varying float vE;varying vec3 vW;
@@ -5053,6 +5092,248 @@ return{state,draw,update,sample,rank,loadGlb,clearAsset,updateSlice,updateArrows
 })();
 
 window.WL.v16=V16;window.WL._dbg.physicsConfig=physicsConfig;window.WL._dbg.sweepRun=sweepRun;window.WL._dbg.sims=sims;window.WL._dbg.tick=()=>tick;window.WL._dbg.hw=hw;window.WL._dbg.s11=s11;window.WL._dbg.transitionLen=transitionLen;
+// V17 materials laboratory: physical parameters intentionally separate from cosmetic finishes.
+const MAT17=(()=>{
+ const wall={
+  pec:['Perfect conductor (PEC)',Infinity,'silver','#d4dce7'],
+  silver:['Silver',63,'silver','#c8d5e5'],
+  copper:['Copper',58,'copper','#e4a272'],
+  aluminum:['Aluminium',35,'steel','#d0d9db'],
+  gold:['Gold',41,'gold','#dcb85f'],
+  brass:['Brass (representative)',16,'brass','#e1b66e'],
+  stainless:['304 stainless (nonmagnetic approx.)',1.4,'steel','#899bb0'],
+  tungsten:['Tungsten (representative)',18,'steel','#8c9ba7'],
+  bronze:['Phosphor bronze (representative)',8,'brass','#c17b4c'],
+  titanium:['Titanium (representative)',2.4,'chrome','#b0b4c4'],
+  custom:['Custom nonmagnetic conductor',null,null,'#a5b6d2']
+ };
+ // Illustrative grade-dependent microwave parameters. P.sg is dimensionless: σ_SI Δx/(ε0 c).
+ const insm={
+  air:['Air / no insert',1,0,'#94a3b8'],
+  ptfe:['PTFE',2.1,.0002,'#b8f5e0'],
+  pe:['Polyethylene',2.3,.0005,'#9ad9ff'],
+  quartz:['Fused silica',3.8,.0004,'#a99df9'],
+  ps:['Polystyrene (illustrative)',2.55,.0005,'#afdbff'],
+  peek:['PEEK (illustrative)',3.2,.004,'#e6c490'],
+  fr4:['FR-4 (illustrative)',4.3,.02,'#8eb35a'],
+  lossy:['Lossy dielectric (model)',3,.10,'#ffab5c'],
+  custom:['Custom insert',null,null,'#70baff']
+ };
+ const eps0=8.8541878128e-12,c0=299792458,mu0=4*Math.PI*1e-7,eta=Math.sqrt(mu0/eps0),mm=DX/1000;
+ const sgFrom=(er,tan,f)=>2*Math.PI*f*1e9*mm/c0*er*tan;
+ const sigmaSI=sg=>sg*eps0*c0/mm;
+ const dB=v=>v==null?'Below cutoff':v.toFixed(3)+' dB/m';
+ let selected='pec',customSigma=10,lastSlab='air';
+ let panel=document.createElement('section');panel.className='vsection';panel.id='v17materials';
+ panel.innerHTML=`<h3>Materials laboratory <span class="accent">EM</span></h3>
+ <div class="mat17head"><span id="mat17wallswatch"></span><strong>Conductive walls</strong><small>ANALYTICAL</small></div>
+ <label>Wall conductor <select id="mat17wall">${Object.entries(wall).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')}</select></label>
+ <label id="mat17customrow" hidden>Conductivity (MS/m) <input id="mat17custom" type="number" min=".01" max="100" step=".1" value="10"></label>
+ <div class="mat17metrics"><div><span>Conductivity</span><b id="mat17sigma">—</b></div><div><span>Skin depth</span><b id="mat17skin">—</b></div><div><span>Surface resistance</span><b id="mat17rs">—</b></div><div><span>Input loss estimate</span><b id="mat17alpha">—</b></div></div>
+ <div class="mat17compare" id="mat17compare" aria-label="Analytic comparison of wall loss estimates"></div><p id="mat17note">FDTD walls remain PEC. The analytical loss is not applied to the live fields or S-parameters.</p>
+ <div class="mat17head"><span id="mat17insertswatch"></span><strong>Dielectric insert</strong><small>FDTD</small></div>
+ <label>Axial insert material <select id="mat17insert">${Object.entries(insm).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')}</select></label>
+ <label>Relative permittivity εr <input id="mat17er" type="number" min="1.2" max="6" step=".01" value="2.2"></label>
+ <label>Loss tangent at current f <input id="mat17tan" type="number" min="0" max=".4" step=".0001" value="0"></label>
+ <label>Axial length <b id="mat17lenvalue">—</b><input id="mat17len" type="range" min="4" max="80" step="1" value="30"></label>
+ <div class="mat17metrics"><div><span>Conductivity σ</span><b id="mat17isigma">—</b></div><div><span>εr</span><b id="mat17ieps">—</b></div></div>
+ <p id="mat17insertnote">A finite region fills the local cross-section; air remains elsewhere. Loss is an ohmic, frequency-independent approximation, not a dispersive material model.</p>`;
+ const host=$('v16em');host.insertBefore(panel,host.firstChild);
+ const ui=id=>$(id),vals={};
+ const materialCSS=document.createElement('style');materialCSS.textContent=`
+ #v17materials{--material-line:rgba(113,175,207,.23)}
+ .mat17head{display:flex;align-items:center;gap:7px;margin:11px 0 7px;flex-wrap:wrap}
+ .mat17head>span{width:14px;height:14px;border:1px solid #ffffff6b;border-radius:4px;box-shadow:0 0 9px #ffffff27}
+ .mat17head>strong{font-size:11px;color:inherit}.mat17head>small{font-size:8px;letter-spacing:.07em;margin-left:auto;opacity:.6}
+ .mat17metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
+ .mat17metrics>div{padding:7px 6px;border:1px solid var(--material-line);border-radius:7px;min-width:0}
+ .mat17metrics span,.mat17metrics b{display:block;font-size:10px;overflow-wrap:anywhere}.mat17metrics span{opacity:.68;margin-bottom:4px}.mat17metrics b{font-size:11px;font-variant-numeric:tabular-nums}
+ .mat17compare{margin-top:8px;display:grid;gap:5px}.mat17row{display:grid;grid-template-columns:70px minmax(10px,1fr) 57px;align-items:center;gap:5px;font-size:9px}.mat17track{height:6px;border-radius:8px;background:#172838;overflow:hidden}.mat17track i{height:100%;display:block;border-radius:8px}.mat17compare>small{color:#abc0d3;font-size:10px;line-height:1.4}.mat17row b{text-align:right;font-variant-numeric:tabular-nums}
+ #v17materials label[hidden]{display:none!important}
+ #v17materials select,#v17materials input[type=number]{width:100%;min-width:0;box-sizing:border-box}
+ `;document.head.appendChild(materialCSS);
+ function matchInsert(){if(!P.slOn)return'air';if(lastSlab!=='custom'&&lastSlab!=='air'){const m=insm[lastSlab];if(Math.abs(P.er-m[1])<1e-6&&Math.abs(P.sg-vals.sg)<1e-8)return lastSlab}
+ return'custom'}
+ function rectLoss(sig){const a=2*we(hw(XS))*mm,b=10.16e-3*we(hw(XS))/WS,h=c0/(2*a*P.f*1e9),rs=Math.sqrt(Math.PI*P.f*1e9*mu0/sig);return h>=1?null:8.685889638*rs/(eta*b)*(1+2*b/a*h*h)/Math.sqrt(1-h*h)}
+ function refresh(){
+  const f=P.f*1e9,sig=selected==='custom'?customSigma*1e6:wall[selected][1]*1e6,d=selected==='pec'?0:Math.sqrt(1/(Math.PI*f*mu0*sig)),rs=selected==='pec'?0:Math.sqrt(Math.PI*f*mu0/sig);
+  ui('mat17wallswatch').style.background=wall[selected][3];ui('mat17sigma').textContent=sig===Infinity?'∞ (PEC)':(sig/1e6).toFixed(2)+' MS/m';
+  ui('mat17skin').textContent=(d*1e6).toFixed(3)+' µm';ui('mat17rs').textContent=(rs*1000).toFixed(3)+' mΩ';
+  ui('mat17alpha').textContent=P.circ?'TE₁₀ only':dB(rectLoss(sig));
+  ui('mat17customrow').hidden=selected!=='custom';
+  const rows=Object.entries(wall).filter(([k])=>k!=='pec'&&k!=='custom').map(([k,m])=>({k,name:m[0].split(' (')[0],color:m[3],loss:rectLoss(m[1]*1e6)}));
+  const max=Math.max(1e-9,...rows.map(r=>r.loss||0));
+  ui('mat17compare').innerHTML=P.circ||rows.some(r=>r.loss==null)?'<small>Conductor comparison unavailable for this mode/frequency.</small>':'<small>Smooth-wall attenuation comparison · dB/m (not live R/T)</small>'+rows.map(r=>'<div class="mat17row"><span>'+r.name+'</span><span class="mat17track"><i style="width:'+100*r.loss/max+'%;background:'+r.color+'"></i></span><b>'+r.loss.toFixed(3)+'</b></div>').join('');
+  ui('mat17note').textContent=(P.circ?'Rectangular attenuation formula not applied to circular TM₀₁.':'Uniform air-filled input TE₁₀ estimate; smooth, thick, nonmagnetic walls and nominal WR-90 height scaled with width. Near cutoff the approximation degrades.')+' Live FDTD walls remain PEC; this loss is NOT included in live fields or S-parameters.';
+  const i=matchInsert(),tan=P.sg/(2*Math.PI*f*mm/c0*P.er);
+  lastSlab=i;ui('mat17insert').value=i;ui('mat17insertswatch').style.background=insm[i][3];
+  for(const[k,v]of[['mat17er',P.er],['mat17tan',tan.toFixed(5)],['mat17len',P.dl]])if(document.activeElement!==ui(k))ui(k).value=v;
+  ui('mat17lenvalue').textContent=(P.dl*DX).toFixed(1)+' mm';
+  ui('mat17isigma').textContent=P.slOn?sigmaSI(P.sg).toFixed(4)+' S/m':'0 S/m';
+  ui('mat17ieps').textContent=P.slOn?P.er.toFixed(2):'1.00 (air)';
+  ui('mat17insertnote').textContent=(P.slOn?'Finite region from '+(slX()*DX).toFixed(1)+' to '+((slX()+P.dl)*DX).toFixed(1)+' mm; fills local cross-section.':'Air only: no dielectric region in the solver.')+' Loss tangent is evaluated at the current frequency; conductivity stays constant when f changes. Values are illustrative and grade-dependent.';
+ }
+ function applyInsert(er,tan,enabled=true){
+  const sg=sgFrom(er,tan,P.f);if(sg>.15+1e-9){ui('mat17insertnote').textContent='Requested loss exceeds this solver’s normalized conductivity limit. Reduce loss tangent.';return false}
+  P.er=er;P.sg=clamp(sg,0,.15);P.slOn=enabled;vals.sg=P.sg;
+  $('o_er').value=P.er;$('o_sg').value=P.sg;$('o_dl').value=P.dl;$('o_sl').setAttribute('aria-pressed',String(enabled));
+  olab();rebuild();refresh();return true;
+ }
+ ui('mat17wall').onchange=()=>{selected=ui('mat17wall').value;const finish=wall[selected][2];if(finish&&MATLIB[finish]&&matCur!==finish){ui('matsel').value=finish;ui('matsel').onchange()}refresh()};
+ ui('mat17custom').onchange=()=>{const n=+ui('mat17custom').value;if(Number.isFinite(n)&&n>=.01&&n<=100)customSigma=n;ui('mat17custom').value=customSigma;refresh()};
+ ui('mat17insert').onchange=()=>{const k=ui('mat17insert').value,m=insm[k];lastSlab=k;if(k==='air'){P.slOn=false;$('o_sl').setAttribute('aria-pressed','false');rebuild();refresh()}else if(k==='custom'){applyInsert(P.er,P.sg/(2*Math.PI*P.f*1e9*mm/c0*P.er))}else if(!applyInsert(m[1],m[2])){lastSlab='custom';ui('mat17insert').value='custom'}};
+ const custom=()=>{const er=+ui('mat17er').value,tan=+ui('mat17tan').value;if(!Number.isFinite(er)||er<1.2||er>6||!Number.isFinite(tan)||tan<0||tan>.4)return;lastSlab='custom';applyInsert(er,tan)};
+ ui('mat17er').onchange=ui('mat17tan').onchange=custom;
+ ui('mat17len').oninput=()=>{P.dl=+ui('mat17len').value;$('o_dl').value=P.dl;olab();if(P.slOn)rebuild();refresh()};
+ const oldBuild=buildTube;buildTube=function(){oldBuild();if(tube&&P.slOn){const col=insm[matchInsert()][3];tube.traverse(o=>{if(o.name==='v17-dielectric'){o.material.color.set(col);o.material.opacity=.38;o.material.side=THREE.DoubleSide;}})}refresh()};
+ ui('matsel').title='Appearance only · separate from conductivity';
+ // Keep synchronized with original controls, presets, and restored setup even when paused.
+ const oldLabels=labels;labels=function(){oldLabels();refresh()};
+ const oldOlab=olab;olab=function(){oldOlab();refresh()};
+ refresh();return{wall,insm,rectLoss,sgFrom,sigmaSI,refresh,state:()=>({selected,customSigma,lastSlab}),setWall:k=>{ui('mat17wall').value=k;ui('mat17wall').onchange()}};
+})();
+window.WL.materials=MAT17;
+
+// V18: immutable broadband TE10 matching search. No new numerical solver is claimed.
+const OPT18=(()=>{
+ const ui=id=>$(id),K=100,NF=81,details=[
+ ['abrupt','Abrupt step',null,true,'#ff7777'],
+ ['lin','Linear taper',t=>t,true,'#ffd166'],
+ ['cos','Raised cosine',t=>(1-Math.cos(Math.PI*t))/2,true,'#5ee1ff'],
+ ['exp','Exponential',t=>t,true,'#b69cff'],
+ ['qw','Quarter-wave',null,true,'#61e6b5'],
+ ['cubic','Cubic smoothstep',t=>t*t*(3-2*t),false,'#fa9cd8'],
+ ['quintic','Quintic smoothstep',t=>t*t*t*(10+t*(-15+6*t)),false,'#a3c3ff'],
+ ['logz','Log-impedance taper',t=>t,false,'#efa972']
+ ];
+ const db=x=>10*Math.log10(Math.max(x,1e-16)),fmt=(v,n=2)=>Number(v).toFixed(n),fc=w=>74.95/(w*DX);
+ function model(cfg,lo,hi,min,max,step,extra,goal){
+  if(cfg.circ)throw Error('This search is only for rectangular TE₁₀. Switch to the rectangular guide.');
+  if(cfg.slOn||cfg.irOn)throw Error('Disable the dielectric insert and iris for this air-filled taper search.');
+  if(![lo,hi,min,max,step,goal].every(Number.isFinite)||hi<=lo||hi>14||min<10||max>150||max<min||step<1||step>25||goal>=0||goal< -100)throw Error('Check band, length bounds, sampling step and target.');
+  const A0=cfg.rev?WS*cfg.rat:WS,B0=cfg.rev?WS:WS*cfg.rat,A=we(A0),B=we(B0),fcut=Math.max(fc(A),fc(B));
+  if(lo<=1.01*fcut)throw Error('Band must begin at least 1% above both TE₁₀ port cutoffs ('+fmt(fcut)+' GHz).');
+  const fqs=Array.from({length:NF},(_,i)=>lo+(hi-lo)*i/(NF-1)),lens=[];
+  for(let l=min;l<=max;l+=step)lens.push(l);
+  if(lens.at(-1)!==max)lens.push(max);
+  const mid=Math.sqrt(A0*B0),q=(299.8/cfg.f/DX)/(4*Math.sqrt(Math.max(.05,1-(fc(mid)/cfg.f)**2)));
+  // Beta in rad/mm. The log-Z taper targets exponential TE impedance variation at
+  // the frozen design frequency, then converts it to physical width and rounds to solver grid.
+  const bet=(w,f)=>2*Math.PI*f/299.8*Math.sqrt(Math.max(0,1-(fc(w)/f)**2));
+  const f0=cfg.f,canLog=f0>fcut;
+  const rows=[];
+  function widths(spec){
+   if(spec[0]==='abrupt')return [A,B];
+   if(spec[0]==='qw')return [A,we(mid),B];
+   return [A,...Array.from({length:K},(_,i)=>{
+    const t=(i+.5)/K,shape=spec[2](t);
+    if(spec[0]==='exp')return we(A0*Math.pow(B0/A0,t));
+    if(spec[0]==='logz'){
+     const u=bet(A,f0)/(2*Math.PI*f0/299.8),v=bet(B,f0)/(2*Math.PI*f0/299.8),w=u*Math.pow(v/u,t);
+     return we((74.95/(DX*f0))/Math.sqrt(Math.max(1e-12,1-w*w)));
+    }
+    return we(A0+(B0-A0)*shape);
+   }),B];
+  }
+  function reflected(ws,L,f){
+   const b=ws.map(w=>bet(w,f)),last=b.length-2,d=last?L*DX/last:0;let gr=0,gi=0;
+   for(let j=last;j>=0;j--){
+    const sum=b[j]+b[j+1];if(sum<=0)return 1;
+    const g=(b[j]-b[j+1])/sum;
+    if(j===last){gr=g;continue}
+    const z=2*b[j+1]*d,c=Math.cos(z),s=-Math.sin(z),tr=gr*c-gi*s,ti=gr*s+gi*c,nr=g+tr,ni=ti,dr=1+g*tr,di=g*ti,q=dr*dr+di*di;
+    if(q<=0)return 1;
+    gr=(nr*dr+ni*di)/q;gi=(ni*dr-nr*di)/q;
+   }return Math.max(0,Math.min(1,gr*gr+gi*gi));
+  }
+  function evaluated(spec,l,ws){
+   let worst=-1,avg=0,at=lo,pass=0;
+   const power=fqs.map(f=>{const x=reflected(ws,l,f);if(x>worst){worst=x;at=f}avg+=x;if(db(x)<=goal)pass++;return x});
+   return {profile:spec[0],name:spec[1],apply:spec[3],color:spec[4],length:l,mm:l*DX,worst,avg:avg/NF,worstAt:at,pass:pass/NF,power};
+  }
+  for(const spec of details){if(!spec[3]&&!extra||spec[0]==='logz'&&!canLog)continue;
+   const ws=widths(spec),ls=spec[0]==='abrupt'?[0]:spec[0]==='qw'?(q<=max+.001?[q]:[]):lens;
+   for(const l of ls)rows.push(evaluated(spec,l,ws));
+  }
+  rows.sort((a,b)=>a.worst-b.worst||a.length-b.length||a.avg-b.avg);
+  const best=details.map(p=>rows.find(r=>r.profile===p[0])).filter(Boolean).sort((a,b)=>a.worst-b.worst);
+  const pareto=[];let low=Infinity;for(const r of rows.slice().sort((a,b)=>a.length-b.length||a.worst-b.worst)){if(r.worst<low-1e-12){pareto.push(r);low=r.worst}}
+  const baseSpec=details.find(x=>x[0]===cfg.prof),baseline=baseSpec&&evaluated(baseSpec,cfg.prof==='abrupt'?0:cfg.prof==='qw'?q:cfg.L,widths(baseSpec));
+  const higher=Math.min(2*fc(A),2*fc(B),299.8/(2*10.16*we(A0)/WS),299.8/(2*10.16*we(B0)/WS));
+  return {cfg,lo,hi,min,max,step,goal,extra,NF,fqs,rows,best,pareto,baseline,higher:hi>=higher,logzSkipped:extra&&!canLog};
+ }
+ const panel=ui('v16optimizer');
+ panel.querySelector('h3').innerHTML='Broadband matching designer <span class="accent">THEORY</span>';
+ panel.querySelector('p').textContent='Compare hundreds of physical taper lengths across a frequency band. Rank by minimum worst-case reflection; verify selected designs using the separate FDTD sweep.';
+ ui('v16rank').textContent='Rank broadband candidates';
+ const ctl=document.createElement('div');ctl.innerHTML=`
+ <label>Minimum taper length <b id="opt18minval">5.7 mm</b><input id="opt18min" type="range" min="10" max="150" value="10"></label>
+ <label>Length sampling step <select id="opt18step"><option value="10">5.72 mm</option><option value="5" selected>2.86 mm</option><option value="2">1.14 mm</option><option value="1">0.57 mm</option></select></label>
+ <label>Target |S11| (dB) <input id="opt18goal" type="number" min="-60" max="-1" step="1" value="-20"></label>
+ <label class="opt18check"><input id="opt18extra" type="checkbox" checked> Include 3 analytical prototype families</label>
+ <p>Fixed geometries: abrupt step and quarter-wave transformer (length set by live design frequency); minimum taper length applies to variable-length families.</p>`;
+ panel.insertBefore(ctl,ui('v16rank'));
+ const extra=document.createElement('div');extra.innerHTML=`
+ <div class="btns"><button id="opt18csv" disabled>Export ranking CSV</button><button id="opt18curves" disabled>Export curves CSV</button></div>
+ <canvas id="opt18chart" width="300" height="172" aria-label="Broadband analytical reflection curves"></canvas>
+ <div id="opt18legend"></div>`;
+ panel.appendChild(extra);
+ const st=document.createElement('style');st.textContent=`
+ #v16optimizer .opt18check{display:flex!important;align-items:center;gap:7px}
+ #v16optimizer .opt18check input{width:15px!important;height:15px!important}
+ #opt18chart{width:100%;height:auto;background:rgba(5,14,26,.65);border:1px solid rgba(94,225,255,.18);border-radius:8px;margin-top:8px}
+ #opt18legend{font-size:10px;display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+ #opt18legend span{display:inline-flex;align-items:center;gap:4px}
+ #opt18legend i{display:inline-block;width:10px;height:3px;border-radius:2px}
+ #v16rankresult{overflow-x:auto}#v16rankresult table{font-size:10px;width:100%;border-collapse:collapse}
+ #v16rankresult td,#v16rankresult th{white-space:normal;text-align:left;padding:4px 2px}
+ #v16rankresult td button{font-size:9px;padding:4px 5px;min-height:22px}
+ .opt18kpi{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
+ .opt18kpi div{border:1px solid rgba(94,225,255,.18);border-radius:6px;padding:6px;font-size:10px}
+ .opt18kpi strong{display:block;font-size:13px;color:#70def5}
+ `;document.head.appendChild(st);
+ ui('opt18min').oninput=()=>ui('opt18minval').textContent=fmt(+ui('opt18min').value*DX,1)+' mm';
+ let last=null,key='';
+ function display(r){
+  const rs=ui('v16rankresult'),best=r.rows[0],app=r.rows.find(x=>x.apply),shortest=r.rows.filter(x=>db(x.worst)<=r.goal).sort((a,b)=>a.length-b.length||a.worst-b.worst)[0];
+  rs.innerHTML='<div class="opt18kpi"><div>Best worst-band |S11|<strong>'+fmt(db(best.worst),1)+' dB</strong>'+best.name+(best.apply?'':' · prototype')+'</div><div>Best implementable<strong>'+fmt(db(app.worst),1)+' dB</strong>'+app.name+' · '+fmt(app.mm,1)+' mm</div></div><p>'+r.rows.length+' candidates · '+r.NF+' frequency samples each · '+fmt(r.lo)+'–'+fmt(r.hi)+' GHz · '+r.pareto.length+' nondominated length/reflection tradeoffs.</p>'+
+  '<p>'+(shortest?'Shortest sampled design meeting '+fmt(r.goal,0)+' dB target: '+shortest.name+' · '+fmt(shortest.mm,1)+' mm'+(shortest.apply?'':' (prototype)')+'.':'No sampled design meets '+fmt(r.goal,0)+' dB at every sampled frequency.')+'</p>'+
+  '<table><thead><tr><th>Best per family</th><th>Length</th><th>Worst dB</th><th>Band pass</th><th></th></tr></thead><tbody>'+r.best.map((x,i)=>'<tr><td>'+x.name+'</td><td>'+fmt(x.mm,1)+'</td><td>'+fmt(db(x.worst),1)+'</td><td>'+fmt(x.pass*100,0)+'%</td><td>'+(x.apply?'<button data-opt18apply="'+i+'">Apply</button>':'<span title="Analytical-only; not implemented in FDTD">Theory</span>')+'</td></tr>').join('')+'</tbody></table>'+
+  '<p>Worst means worst among sampled frequencies; no global-continuous optimum guarantee. '+(r.higher?'Higher guide modes may propagate in this band. ':'')+(r.logzSkipped?'Log-impedance prototype omitted because live design frequency is below cutoff. ':'')+'Prototype geometries cannot be applied to the FDTD solver. Analytical estimates omit wall loss, evanescent-mode coupling and numerical effects.</p>';
+  rs.querySelectorAll('[data-opt18apply]').forEach(b=>b.onclick=()=>{
+   if(key!==physicsKey()){rs.insertAdjacentHTML('beforeend','<p>Model changed. Rank again before applying a saved candidate.</p>');return}
+   const x=r.best[+b.dataset.opt18apply];if(!x.apply)return;
+   P.prof=x.profile;if(x.profile!=='qw'&&x.profile!=='abrupt')P.L=x.length;
+   $('prof').value=P.prof;$('L').value=P.L;labels();rebuild();key=physicsKey();
+   rs.insertAdjacentHTML('beforeend','<p class="accent">Applied '+x.name+'. Run the independent S-parameter sweep to validate it.</p>');
+  });draw(r);
+ }
+ function draw(r){
+  const c=ui('opt18chart'),g=c.getContext('2d'),W=c.width,H=c.height,L=34,R=W-10,T=12,B=H-25,top=0,bottom=Math.min(-50,r.goal-10),X=(i)=>L+(R-L)*i/(r.NF-1),Y=d=>T+(B-T)*(top-Math.max(bottom,Math.min(top,d)))/(top-bottom);
+  g.clearRect(0,0,W,H);g.font='9px sans-serif';g.lineWidth=1;g.fillStyle='#a8bfd7';g.textAlign='right';
+  for(let d=0;d>=bottom;d-=10){const y=Y(d);g.strokeStyle='rgba(133,183,220,.15)';g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.fillText(d,L-4,y+3)}
+  g.textAlign='center';g.fillText(fmt(r.lo)+' GHz',L+12,H-6);g.fillText(fmt(r.hi)+' GHz',R-12,H-6);
+  g.strokeStyle='#d0b26f';g.setLineDash([4,3]);g.beginPath();g.moveTo(L,Y(r.goal));g.lineTo(R,Y(r.goal));g.stroke();g.setLineDash([]);
+  const selected=[...(r.baseline?[{...r.baseline,name:'Starting geometry',color:'#b7c2d0',base:true}]:[]),...r.best.slice(0,3)];
+  const app=r.rows.find(x=>x.apply);if(!selected.some(x=>!x.base&&x.profile===app.profile))selected.push(app);
+  for(const x of selected){g.strokeStyle=x.color;g.lineWidth=x.base?1:1.8;g.setLineDash(x.base?[3,3]:[]);g.beginPath();x.power.forEach((p,i)=>{const px=X(i),py=Y(db(p));if(i)g.lineTo(px,py);else g.moveTo(px,py)});g.stroke();g.setLineDash([])}
+  ui('opt18legend').innerHTML=selected.map(x=>'<span><i style="background:'+x.color+'"></i>'+x.name+'</span>').join('');
+ }
+ function csvQuote(v){const t=String(v);return '"'+t.replace(/"/g,'""')+'"'}
+ function csv(r,curves=false){
+  const meta=['profile','geometry_status','length_mm','direction','ratio','design_f_GHz','band_lo_GHz','band_hi_GHz','samples','target_dB','worst_S11_dB','worst_f_GHz','mean_reflected_power','sample_pass_percent','pareto'];
+  const header=curves?['profile','geometry_status','length_mm','f_GHz','S11_dB']:meta;
+  const rows=curves?r.best.flatMap(x=>r.fqs.map((f,i)=>[x.name,x.apply?'applicable':'analytical prototype',fmt(x.mm,6),fmt(f,6),fmt(db(x.power[i]),6)])):
+   r.rows.map(x=>[x.name,x.apply?'applicable':'analytical prototype',fmt(x.mm,6),r.cfg.rev?'big to small':'small to big',r.cfg.rat,r.cfg.f,r.lo,r.hi,r.NF,r.goal,fmt(db(x.worst),6),fmt(x.worstAt,6),fmt(x.avg,9),fmt(x.pass*100,3),r.pareto.includes(x)]);
+  return '# WAVEG V18 · sampled, lossless single-mode analytical TE10 estimates; not numerical FDTD results\n'+[header,...rows].map(row=>row.map(csvQuote).join(',')).join('\n');
+ }
+ function exportCSV(curves){if(!last)return;const url=URL.createObjectURL(new Blob([csv(last,curves)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=curves?'WAVEG-matching-curves.csv':'WAVEG-matching-ranking.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)}
+ ui('opt18csv').onclick=()=>exportCSV(false);ui('opt18curves').onclick=()=>exportCSV(true);
+ ui('v16rank').onclick=()=>{try{const cfg=physicsConfig();last=model(cfg,+ui('v16flo').value,+ui('v16fhi').value,+ui('opt18min').value,+ui('v16maxl').value,+ui('opt18step').value,ui('opt18extra').checked,+ui('opt18goal').value);key=physicsKey();display(last);ui('opt18csv').disabled=ui('opt18curves').disabled=false}catch(e){last=null;ui('v16rankresult').textContent=e.message;ui('opt18csv').disabled=ui('opt18curves').disabled=true;ui('opt18legend').textContent='';const c=ui('opt18chart');c.getContext('2d').clearRect(0,0,c.width,c.height)}};
+ return {model,csv,result:()=>last};
+})();
+window.WL.optimizer=OPT18;
+
 requestAnimationFrame(loop);
 })();
 </script><script>
@@ -5060,7 +5341,7 @@ requestAnimationFrame(loop);
 if(!window.THREE){document.getElementById('w_err').style.display='block';return}
 const $=id=>document.getElementById('w_'+id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const NX=300,NY=100,S=.03,YC=49.5,XS=30,X0=120,DT=.5,DD=.5,N=NX*NY;
-const P={sc:'width',prof:'cos',L:80,T:60,cw:true,gain:1,speed:3,play:true,env:true};
+const P={sc:'width',prof:'cos',L:80,T:60,cw:true,gain:1,speed:3,play:true,env:true,w1:36,w2:72,depth:.3,amp:.08,friction:.002,foam:true};
 const eta=new Float32Array(N),u=new Float32Array(N),v=new Float32Array(N),h=new Float32Array(N),wet=new Uint8Array(N),fu=new Float32Array(N),fv=new Float32Array(N),dr=new Float32Array(N),gs=new Float32Array(NX),env=new Float32Array(NX);
 let tick=0;
 const sh=x=>{if(P.prof==='abrupt')return x<X0?0:1;const t=clamp((x-X0)/P.L,0,1);return P.prof==='cos'?(1-Math.cos(Math.PI*t))/2:t};
@@ -5085,7 +5366,7 @@ wg.setAttribute('aWet',new THREE.BufferAttribute(aW,1));wg.setAttribute('aDep',n
 const wm=new THREE.Mesh(wg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
 vertexShader:`attribute float aWet,aDep,aRel;varying float vW,vD,vR;varying vec3 vN,vP;
 void main(){vW=aWet;vD=aDep;vR=aRel;vN=normal;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`varying float vW,vD,vR;varying vec3 vN,vP;
+fragmentShader:`uniform float foamOn;varying float vW,vD,vR;varying vec3 vN,vP;
 void main(){if(vW<.5)discard;
 vec3 n=normalize(vN),V=normalize(cameraPosition-vP);if(dot(n,V)<0.)n=-n;
 vec3 r=reflect(-V,n);vec3 L=normalize(vec3(.4,.6,.35));
@@ -5094,7 +5375,7 @@ float fr=pow(1.-max(dot(n,V),0.),4.)*.8+.05,dp=smoothstep(0.,.6,vD);
 vec3 base=mix(vec3(.2,.62,.62),vec3(.02,.17,.36),dp);
 vec3 col=base*(.55+.45*max(dot(n,L),0.))+sky*fr+vec3(1.,.95,.8)*pow(max(dot(r,L),0.),90.)*1.3;
 float shore=1.-smoothstep(.05,.17,vD);
-float foam=clamp(smoothstep(.4,.8,vR)+shore*.55,0.,1.);
+float foam=foamOn*clamp(smoothstep(.4,.8,vR)+shore*.55,0.,1.);
 col=mix(col,vec3(.95,.98,1.),foam*.85);
 gl_FragColor=vec4(col,clamp(mix(.5,.92,dp)+fr*.2+foam,0.,1.));}`}));
 wm.renderOrder=2;sc.add(wm);
@@ -5102,14 +5383,14 @@ wm.renderOrder=2;sc.add(wm);
 function build(){
  for(let i=0;i<NX;i++){let s=1;if(i<28)s=1-.05*((28-i)/28)**2;else if(P.sc!=='beach'&&i>=NX-32)s=1-.05*((i-(NX-32))/32)**2;gs[i]=s}
  let ish=-1;
- for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,s=sh(i);let hw=24,dep=1;
-  if(P.sc==='width')hw=18+18*s;else if(P.sc==='shelf')dep=1-.7*s;else{hw=44;dep=1-s}
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,s=sh(i);let hw=waterWidth(i)/2,dep=1;
+  if(P.sc==='shelf')dep=1+(P.depth-1)*s;else if(P.sc==='beach')dep=1-s
   const w=Math.abs(j-YC)<hw&&dep>.05;wet[k]=w?1:0;h[k]=w?dep:.05;
   if(!w&&Math.abs(j-YC)<hw&&ish<0&&i>X0)ish=i}
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i;
   fu[k]=i>0&&wet[k]&&wet[k-1]?.5*(h[k]+h[k-1]):0;fv[k]=j>0&&wet[k]&&wet[k-NX]?.5*(h[k]+h[k-NX]):0;
-  dr[k]=.002+.25*(1-sst(.05,.2,h[k]));
-  const beach=P.sc==='beach',inCh=wet[k]?1:0,hwid=beach?44:(P.sc==='width'?18+18*sh(i):24),bank=Math.abs(j-YC)>=hwid;
+  dr[k]=P.friction+.25*(1-sst(.05,.2,h[k]));
+  const beach=P.sc==='beach',inCh=wet[k]?1:0,hwid=waterWidth(i)/2,bank=Math.abs(j-YC)>=hwid;
   let y,c;
   if(wet[k]){y=-h[k]*DD;c=beach?[.86,.75,.52]:[.3,.44,.52];const f=.55+.45*(1-h[k]*.7);c=c.map(q=>q*f)}
   else if(bank){y=.28;c=[.5,.54,.47]}
@@ -5119,15 +5400,15 @@ function build(){
   aW[k]=wet[k];aD[k]=wet[k]?h[k]:0}
  bg.attributes.position.needsUpdate=bg.attributes.color.needsUpdate=true;bg.computeVertexNormals();
  wg.attributes.aWet.needsUpdate=wg.attributes.aDep.needsUpdate=true}
-function reset(){eta.fill(0);u.fill(0);v.fill(0);env.fill(0);tick=0}
+function waterWidth(i){if(P.sc==='beach')return 88;if(P.sc==='width')return P.w1+(P.w2-P.w1)*sh(i);return P.w1} function reset(){eta.fill(0);u.fill(0);v.fill(0);env.fill(0);tick=0;if(window.WLW){ewReset();EW.lt=0;if(window.WLW.clearProbes)window.WLW.clearProbes();upd();drawEnv()}}
 function step(){
  const a=DT;
  for(let j=0;j<NY;j++)for(let i=1,k=j*NX+1;i<NX;i++,k++)if(fu[k])u[k]=(u[k]-a*(eta[k]-eta[k-1]))*(1-DT*dr[k])*gs[i];
  for(let j=1;j<NY;j++)for(let i=0,k=j*NX;i<NX;i++,k++)if(fv[k])v[k]=(v[k]-a*(eta[k]-eta[k-NX]))*(1-DT*dr[k])*gs[i];
  for(let j=0;j<NY-1;j++)for(let i=0,k=j*NX;i<NX-1;i++,k++)if(wet[k]){eta[k]=(eta[k]-DT*(fu[k+1]*u[k+1]-fu[k]*u[k]+fv[k+NX]*v[k+NX]-fv[k]*v[k]))*gs[i]}
  const t=tick*DT,w=2*Math.PI/P.T;let s;
- if(P.cw)s=Math.sin(w*t)*(1-Math.exp(-t/120));else{const tt=t%1100;s=Math.sin(w*tt)*Math.exp(-(((tt-3*P.T)/(1.4*P.T))**2))}
- for(let j=0;j<NY;j++){const k=XS+j*NX;if(wet[k])eta[k]+=.08*s}
+ if(P.cw)s=Math.sin(w*t)*(1-Math.exp(-t/120));else{const tt=t;s=Math.sin(w*tt)*Math.exp(-(((tt-3*P.T)/(1.4*P.T))**2))}
+ for(let j=0;j<NY;j++){const k=XS+j*NX;if(wet[k])eta[k]+=P.amp*s}
  const al=DT/(1.3*P.T);
  for(let i=0;i<NX;i++){const e=(eta[i+49*NX]+eta[i+50*NX])/2;env[i]+=(e*e-env[i])*al}
  tick++}
@@ -5150,7 +5431,7 @@ function meter(){const m=$('met');if(!P.cw){m.textContent='Switch to continuous 
  if(tick<1000){m.textContent='Settling…';return}
  let hi=0,lo=1e9;for(let i=45;i<X0-5;i++){const a=Math.sqrt(2*env[i]);if(a>hi)hi=a;if(a<lo)lo=a}
  const sw=hi/Math.max(lo,1e-9),g=(sw-1)/(sw+1),rp=g*g*100;
- m.innerHTML=`Standing-wave ratio <span>${sw.toFixed(2)}</span> · reflected energy <span>${rp.toFixed(1)} %</span> · passed on <span>${(100-rp).toFixed(1)} %</span>`}
+ m.innerHTML=`Standing-wave ratio <span>${sw.toFixed(2)}</span> · reflected energy <span>${rp.toFixed(1)} %</span> · standing-wave estimate (not independent transmitted power)`}
 // camera
 const V={orbit:{th:1,ph:.5,r:8,tx:0,ty:0,tz:0},top:{th:Math.PI/2,ph:1.5,r:9.5,tx:0,ty:0,tz:0},side:{th:Math.PI/2,ph:.14,r:8.5,tx:0,ty:0,tz:0},water:{th:Math.PI,ph:.06,r:2.6,tx:-2.2,ty:.05,tz:0}};
 const C={...V.orbit},G={...V.orbit};let auto=true;
@@ -5167,7 +5448,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();G.r=clamp(G.r*(1+e.deltaY*.00
 function resize(){const w=innerWidth,hh=innerHeight;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 // ui
-const TH={width:'Narrow → wide: like the waveguide width step. An abrupt step is predicted to bounce back <span>11 %</span> of the wave energy',shelf:'Deep → shallow: waves slow down (speed = √(g·depth)), like a change of wave impedance. Abrupt prediction: <span>8.5 %</span> bounces back',beach:'Lake → beach: an abrupt wall bounces back almost <span>100 %</span>; a gentle slope slows, steepens and breaks the waves, so little returns'};
+const TH={straight:'Uniform channel reference: ideally no junction reflection.',width:'Narrow → wide: the ideal abrupt long-wave estimate depends on the selected widths; see Field explorer.',shelf:'Depth transition: waves slow down (speed = √(g·depth)). See Field explorer for the selected depth-ratio prediction.',beach:'Lake → beach: fixed shoreline; shallow-region damping and numerical effects alter reflection. No physical breaking is simulated'};
 function labels(){$('vL').textContent=(P.L/P.T).toFixed(1)+' wavelengths';$('vT').textContent=P.T;$('vG').textContent='×'+P.gain.toFixed(1);$('vS').textContent=P.speed;$('info').innerHTML=TH[P.sc]}
 function rebuild(){build();reset()}
 document.querySelectorAll('#w_views [data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
@@ -5196,7 +5477,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(window.LAB
 // A = bottom-friction dissipation between the planes; S = d(field energy)/dt. Leaky averages (tau = 400 steps, two stages).
 const E2=()=>({a:0,b:0}),eu=(e,x,r)=>{e.a+=(x-e.a)*r;e.b+=(e.a-e.b)*r};
 const EW={r:1/400,ip:85,F2:E2(),B2:E2(),Pi:E2(),Po:E2(),Pa:E2(),dW:E2(),Wm:null,n:0,lt:0,si:{e:new Float32Array(NY),u:new Float32Array(NY)},so:{e:new Float32Array(NY),u:new Float32Array(NY)}};
-const ewIo=()=>Math.min(X0+P.L+12,262);
+const ewIo=()=>Math.min((P.prof==='abrupt'?X0:X0+P.L)+12,262);
 function ewReset(){for(const k of['F2','B2','Pi','Po','Pa','dW'])EW[k].a=EW[k].b=0;EW.Wm=null;EW.n=0;for(const s of[EW.si,EW.so]){s.e.fill(0);s.u.fill(0)}}
 function ewPlane(x,st){let F=0,B=0,fl=0;for(let j=0;j<NY;j++){const k=x+j*NX,hf=fu[k];if(hf>0){const c=Math.sqrt(hf),e=st.e[j],uu=.5*(st.u[j]+u[k]),f=(e+c*uu)/2,b=(e-c*uu)/2;F+=c*f*f;B+=c*b*b;fl+=e*hf*uu}
   st.e[j]=.5*(eta[k]+eta[k-1]);st.u[j]=u[k]}return[F,B,fl]}
@@ -5205,14 +5486,14 @@ function ewPost(){if(tick<EW.lt)ewReset();EW.lt=tick;const r=EW.r,io=ewIo();
  if((tick&3)===0){let d=0;for(let j=0;j<NY;j++)for(let i=EW.ip,k=i+j*NX;i<=io;i++,k++){if(fu[k]){const q=1-DT*dr[k];d+=fu[k]*u[k]*u[k]*(1/(q*q)-1)}if(fv[k]){const q=1-DT*dr[k];d+=fv[k]*v[k]*v[k]*(1/(q*q)-1)}}eu(EW.Pa,d*.5/DT,r*4)}
  if((tick&15)===0){let W=0;for(let j=0;j<NY;j++)for(let i=EW.ip+1,k=i+j*NX;i<=io;i++,k++){if(wet[k])W+=eta[k]*eta[k];W+=fu[k]*u[k]*u[k]+fv[k]*v[k]*v[k]}W*=.5;if(EW.Wm==null)EW.Wm=W;const q=r*16;eu(EW.dW,(W-EW.Wm)/(1/r*DT),q);EW.Wm+=(W-EW.Wm)*q}}
 {const _st=step;step=function(){_st();ewPost()}}
-window.WLW={P,run:n=>{for(let q=0;q<n;q++)step()},rebuild:()=>{build();reset()}};
+window.WLW={P,run:n=>{for(let q=0;q<n;q++)step()},rebuild:()=>{build();reset()}};window.WLW.refreshComparison=()=>{upd();drawEnv()};
 window.EB_W=()=>{const need=P.cw?3000:2000,prog=Math.min(1,tick/need),Fm=EW.F2.b;
  if(!(Fm>1e-14))return{lab:'W',ok:false,prog};
- const R=Math.min(1,EW.B2.b/Fm),T=EW.Po.b/Fm,A=EW.Pa.b/Fm,S=EW.dW.b/Fm,g=Math.sqrt(R);
- return{lab:'W',ok:tick>=need,prog,pulse:!P.cw,R,T,A,S,res:1-R-T-A-S,gam:g,swr:g<1?(1+g)/(1-g):Infinity,cut:false}};
+ const R=EW.B2.b/Fm,T=EW.Po.b/Fm,A=EW.Pa.b/Fm,S=EW.dW.b/Fm,g=Math.sqrt(R);
+ return{lab:'W',ok:P.cw&&tick>=need&&Fm>1e-9,prog,pulse:!P.cw,R,T,A,S,res:1-R-T-A-S,gam:g,swr:g<1?(1+g)/(1-g):Infinity,cut:false}};
 let wmx=1e-6;
-window.GF_W=()=>{const ok=P.cw&&tick>=1000;let hi=0,lo=1e9;for(let i=45;i<X0-5;i++){const a=Math.sqrt(2*env[i]);if(a>hi)hi=a;if(a<lo)lo=a}
- const sw=hi/Math.max(lo,1e-9),g=(sw-1)/(sw+1),rp=g*g*100,G=window.GFc,Cc=G.C,rl=rp>0?-10*Math.log10(rp/100):null,v={};if(ok){v.rp=rp;v.sw=sw;v.rl=rl;v.tr=100-rp;{const b=window.EB_W&&EB_W();if(b&&b.ok)v.tr=b.T*100}}
+window.GF_W=()=>{const en=window.EB_W();const ok=en.ok;let hi=0,lo=1e9;for(let i=45;i<X0-5;i++){const a=Math.sqrt(2*env[i]);if(a>hi)hi=a;if(a<lo)lo=a}
+ const rp=en.R*100,sw=en.swr,G=window.GFc,Cc=G.C,rl=rp>0?-10*Math.log10(rp/100):null,v={};if(ok){v.rp=rp;v.sw=sw;v.rl=rl;v.tr=en.T*100}
  const ax=new Float32Array(220);let m=0;for(let i=0;i<220;i++){ax[i]=eta[Math.floor(i*NX/220)+49*NX];m=Math.max(m,Math.abs(ax[i]))}wmx=Math.max(wmx*.995,m,1e-6);for(let i=0;i<220;i++)ax[i]/=wmx;
  let em=1e-9;for(let i=0;i<NX;i++)em=Math.max(em,Math.sqrt(2*env[i]));const ep=[];for(let i=0;i<NX;i+=3)ep.push([i,Math.sqrt(2*env[i])/em]);
  return{layout:'W',ok,tick,vals:v,sub:'water · '+P.sc+' · '+P.prof+' · L '+P.L+' · T '+P.T,ep:[P.sc,P.prof,P.L,P.T].join('|'),epl:P.sc+' · '+P.prof+' · L '+P.L,
@@ -5222,6 +5503,94 @@ window.GF_W=()=>{const ok=P.cw&&tick>=1000;let hi=0,lo=1e9;for(let i=45;i<X0-5;i
  ts:[{t:'Reflected power [%]',series:[{k:'rp',n:'reflected',c:Cc.b}],thr:[{v:2,c:Cc.y},{v:5,c:Cc.o},{v:10,c:Cc.r}],floor:3},{t:'SWR',series:[{k:'sw',n:'',c:Cc.b}],ymin:1,floor:1.6,thr:[{v:1.5,c:Cc.y},{v:2,c:Cc.o}]}],
  xy:[{t:'Standing-wave envelope along the channel (normalised)',x0:0,x1:NX,y0:0,y1:1.2,xl:'x [cells]',shade:[X0,X0+P.L],series:[{n:'envelope',c:Cc.c,pts:ep}]}],
  alert:{k:'rp',gt:5,secs:3,name:'Reflected power > 5 % for 3 s'},note:TH[P.sc]}};
+// V17: scientific controls and field views inside the existing solver closure.
+const workbench=document.createElement('section');
+workbench.id='water-workbench';workbench.hidden=true;
+workbench.style.cssText='position:fixed;z-index:98;top:70px;right:12px;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 95px);overflow:auto;padding:16px;background:#101e30f5;border:1px solid #476682;border-radius:14px;box-shadow:0 12px 40px #0009;color:#eaf4ff;font:13px system-ui';
+workbench.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><strong style="font-size:18px">Water field explorer</strong><button id="w_closebox">Close</button></div>
+<p style="color:#aabbce">Linear shallow-water model · normalized grid and time · g = 1 · Δt = 0.5 · Δx = 1</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="w_params"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><button id="w_step">Single step</button><button id="w_foam" aria-pressed="true">Foam on</button><button id="w_snapshot">Copy experiment</button></div>
+<div id="w_ideal" style="padding:10px;background:#081321;border-radius:8px;line-height:1.6"></div>
+<p><label>Field <select id="w_layer"><option value="eta">Surface elevation η</option><option value="h">Depth h</option><option value="c">Wave speed √h</option><option value="u">Flow velocity (magnitude + arrows)</option><option value="q">Discharge (magnitude + arrows)</option><option value="E">Instantaneous energy density</option><option value="F">Axial instantaneous energy flux</option></select></label></p>
+<canvas id="w_map" width="450" height="160" style="display:block;width:100%;border:1px solid #476682;touch-action:none" aria-label="Water field heatmap. Drag near either colored vertical line to reposition probe."></canvas>
+<div id="w_scale" style="color:#b9cadc;font-size:11px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+<label>Probe A (upstream) <input id="w_pA" type="range" min="40" max="115" value="85" style="width:100%"></label>
+<label>Probe B (downstream) <input id="w_pB" type="range" min="125" max="265" value="212" style="width:100%"></label>
+<label>Slice <select id="w_sliceaxis"><option value="cross">Transverse at x</option><option value="axial">Axial at y</option></select></label>
+<label>Slice position <input id="w_slice" type="range" value="120" min="0" max="299" style="width:100%"></label></div>
+<canvas id="w_section" width="450" height="106" style="width:100%;display:block" aria-label="Selected field cross section"></canvas>
+<div id="w_probes" style="line-height:1.6;font-size:12px"></div>
+<canvas id="w_signals" width="450" height="120" style="width:100%;display:block" aria-label="Probe elevation and axial velocity history"></canvas>
+<p style="font-size:11px;color:#aabbce">Probe traces are local samples, not plane power measurements. Flux monitor uses separate fixed port planes and CW averages. Finite-width modes, damped boundaries, near-field components and poor closure limit junction predictions. Pulse coefficients withheld pending integrated-arrival validation.</p>`;
+document.body.appendChild(workbench);
+const wbOpen=v=>{workbench.hidden=!v;$('workbench').setAttribute('aria-expanded',String(v))};
+$('workbench').onclick=()=>wbOpen(workbench.hidden);$('closebox').onclick=()=>wbOpen(false);
+const params=[['w1','Input width (cells)',12,80,2],['w2','Output width (cells)',12,88,2],['depth','Shelf depth ratio',.15,1,.05],['amp','Source amplitude / step',.005,.1,.005],['friction','Bottom friction / time',0,.025,.001]];
+for(const [k,label,min,max,ds] of params){const el=document.createElement('label');el.textContent=label+' ';const b=document.createElement('b');el.append(b);const inp=document.createElement('input');inp.type='range';inp.min=min;inp.max=max;inp.step=ds;inp.value=P[k];inp.style.width='100%';inp.id='w_cfg_'+k;b.textContent=Number(P[k]).toFixed(ds<1?3:0);inp.oninput=()=>{P[k]=+inp.value;b.textContent=Number(P[k]).toFixed(ds<1?3:0);rebuild()};el.append(inp);$('params').append(el)}
+$('foam').onclick=()=>{P.foam=!P.foam;wm.material.uniforms.foamOn.value=P.foam?1:0;$('foam').textContent=P.foam?'Foam on':'Foam off';$('foam').setAttribute('aria-pressed',String(P.foam))};
+$('step').onclick=()=>{if(P.play)$('play').click();step();upd();drawEnv();drawWorkbench()};
+$('snapshot').onclick=async()=>{const cfg=JSON.stringify({model:'WAVEG v17 normalized shallow-water',settings:P,probeA:+$('pA').value,probeB:+$('pB').value,tick,energy:EB_W()},null,2);try{await navigator.clipboard.writeText(cfg);$('snapshot').textContent='Copied'}catch{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cfg],{type:'application/json'}));a.download='water-experiment.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};
+const wt={A:[],B:[],last:-1,arrivalA:null,arrivalB:null};
+window.WLW.clearProbes=()=>{wt.A=[];wt.B=[];wt.last=-1;wt.arrivalA=wt.arrivalB=null};
+const probe=(x)=>{const k=49*NX+x;return {eta:eta[k],u:(u[k]+u[k+1])*.5,h:h[k],wet:!!wet[k]}};
+const probeSample=()=>{if(tick===wt.last)return;wt.last=tick;for(const n of ['A','B']){const d=probe(+$('p'+n).value);if(!d.wet)continue;if(wt['arrival'+n]===null&&Math.abs(d.eta)>P.amp*.025)wt['arrival'+n]=tick*DT;wt[n].push([tick*DT,d.eta,d.u]);if(wt[n].length>360)wt[n].shift()}};
+{const prev=step;step=function(){prev();if(tick%4===0)probeSample()}}
+for(const n of ['A','B'])$('p'+n).oninput=()=>{wt[n]=[];wt['arrival'+n]=null;drawWorkbench()};
+$('sliceaxis').onchange=()=>{$('slice').max=$('sliceaxis').value==='cross'?NX-1:NY-1;$('slice').value=$('sliceaxis').value==='cross'?X0:49;drawWorkbench()};
+$('layer').onchange=$('slice').oninput=()=>drawWorkbench();
+const map=$('map');let dragProbe=null;map.addEventListener('pointerdown',e=>{const b=map.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*NX;dragProbe=Math.abs(x-(+$('pA').value))<Math.abs(x-(+$('pB').value))?'A':'B';map.setPointerCapture(e.pointerId);moveProbe(e)});
+function moveProbe(e){if(!dragProbe)return;const b=map.getBoundingClientRect(),p=$('p'+dragProbe);p.value=Math.round(clamp((e.clientX-b.left)/b.width*NX,+p.min,+p.max));p.oninput()}
+map.addEventListener('pointermove',moveProbe);map.addEventListener('pointerup',()=>dragProbe=null);map.addEventListener('pointercancel',()=>dragProbe=null);
+const fmt=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—',pct=v=>Number.isFinite(v)?(100*v).toFixed(2)+'%':'—';
+function cellVal(i,j,mode){const k=j*NX+i;if(!wet[k])return NaN;const e=eta[k],d=h[k],a=(u[k]+(i<NX-1?u[k+1]:0))/2,b=(v[k]+(j<NY-1?v[k+NX]:0))/2;switch(mode){case'eta':return e;case'h':return d;case'c':return Math.sqrt(d);case'u':return Math.hypot(a,b);case'q':return d*Math.hypot(a,b);case'E':return .5*(e*e+d*(a*a+b*b));default:return e*d*a}}
+const canvasGraph=(canvas,series,xLabel)=>{const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;c.clearRect(0,0,W,H);c.fillStyle='#081321';c.fillRect(0,0,W,H);let max=1e-9;for(const [s] of series)for(const y of s)if(Number.isFinite(y))max=Math.max(max,Math.abs(y));c.strokeStyle='#53667a';c.beginPath();c.moveTo(8,H/2);c.lineTo(W-8,H/2);c.stroke();for(const [s,color] of series){c.strokeStyle=color;c.beginPath();let pen=false;s.forEach((y,i)=>{if(!Number.isFinite(y)){pen=false;return}const px=8+(W-16)*i/Math.max(1,s.length-1),py=H/2-y/max*(H/2-18);pen?c.lineTo(px,py):c.moveTo(px,py);pen=true});c.stroke()}c.font='11px system-ui';c.fillStyle='#afc5da';c.fillText(xLabel+' · ±'+fmt(max),8,H-4)};
+const mc=map.getContext('2d');
+function drawWorkbench(){if(workbench.hidden||window.LAB!=='W')return;
+const ideal=P.sc==='beach'?null:((P.w1-(P.sc==='width'?P.w2:P.w1)*Math.sqrt(P.sc==='shelf'?P.depth:1))/(P.w1+(P.sc==='width'?P.w2:P.w1)*Math.sqrt(P.sc==='shelf'?P.depth:1)))**2;
+const eb=EB_W();$('ideal').textContent='Ideal abrupt long-wave R: '+pct(ideal===null?NaN:ideal)+' · '+(P.prof==='abrupt'||P.sc==='straight'?'reference estimate':'not a taper prediction')+' | Numerical CW port R: '+(eb.ok?pct(eb.R):'not settled / unavailable')+' · T: '+(eb.ok?pct(eb.T):'—')+' · A: '+(eb.ok?pct(eb.A):'—')+' · storage: '+(eb.ok?pct(eb.S):'—')+' · residual: '+(eb.ok?pct(eb.res):'—')+' | CFL bound ≤ 0.71'+(eb.ok&&Math.abs(eb.res)>.05?' · poor closure':'');
+const mode=$('layer').value,signed=mode==='eta'||mode==='F',W=map.width,H=map.height,field=new Float32Array(N);let m=0;
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,y=cellVal(i,j,mode);field[k]=y;if(Number.isFinite(y))m=Math.max(m,Math.abs(y))}if(mode==='h'||mode==='c')m=1;m=Math.max(1e-9,m);
+mc.fillStyle='#202d3b';mc.fillRect(0,0,W,H);
+const image=mc.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=field[Math.floor(y/H*NY)*NX+Math.floor(x/W*NX)],p=4*(y*W+x),a=Math.min(1,Math.abs(z)/m),col=!Number.isFinite(z)?[47,51,55]:z<0?[53,147,250]:[255,173,65];image.data[p]=Number.isFinite(z)?12+(col[0]-12)*a:col[0];image.data[p+1]=Number.isFinite(z)?24+(col[1]-24)*a:col[1];image.data[p+2]=Number.isFinite(z)?43+(col[2]-43)*a:col[2];image.data[p+3]=255}mc.putImageData(image,0,0);
+if(mode==='u'||mode==='q')for(let j=5;j<NY;j+=10)for(let i=8;i<NX;i+=12){const k=j*NX+i;if(!wet[k])continue;const a=(u[k]+u[k+1])/2,b=(v[k]+v[k+NX])/2,g=mode==='q'?h[k]:1,dx=a*g/m*9,dy=b*g/m*9,x=i/NX*W,y=j/NY*H;mc.strokeStyle='#fff';mc.beginPath();mc.moveTo(x,y);mc.lineTo(x+dx,y+dy);mc.lineTo(x+dx*.65-dy*.22,y+dy*.65+dx*.22);mc.stroke()}
+const line=(x,color,label)=>{mc.strokeStyle=color;mc.fillStyle=color;mc.beginPath();mc.moveTo(x/NX*W,0);mc.lineTo(x/NX*W,H);mc.stroke();mc.fillText(label,x/NX*W+3,12)};mc.font='11px system-ui';line(X0,'#ffffff','J');if(P.prof!=='abrupt'&&P.sc!=='straight')line(X0+P.L,'#ffffff','End');line(+$('pA').value,'#49e8dd','A');line(+$('pB').value,'#dc9cff','B');$('scale').textContent=(signed?'Blue −':'Dark 0')+' · gold +'+fmt(m)+' · normalized · x: 0–299 cells';
+const cross=$('sliceaxis').value==='cross',at=+$('slice').value,arr=Array.from({length:cross?NY:NX},(_,i)=>cross?field[i*NX+at]:field[at*NX+i]);canvasGraph($('section'),[[arr,'#ffc76a']],(cross?'Across y at x=':'Along x at y=')+at);
+const ap=probe(+$('pA').value),bp=probe(+$('pB').value);
+$('probes').textContent='A: η '+(ap.wet?fmt(ap.eta):'dry')+' · u '+fmt(ap.u)+' · arrival '+fmt(wt.arrivalA,1)+' | B: η '+(bp.wet?fmt(bp.eta):'dry')+' · u '+fmt(bp.u)+' · arrival '+fmt(wt.arrivalB,1)+' | time '+fmt(tick*DT,1);
+canvasGraph($('signals'),[[wt.A.map(a=>a[1]),'#49e8dd'],[wt.A.map(a=>a[2]),'#158a95'],[wt.B.map(a=>a[1]),'#dc9cff'],[wt.B.map(a=>a[2]),'#9462c0']],'History · cyan A / purple B · darker velocity');
+}
+window.WLW.experiment=()=>({params:{...P},tick,idealR:P.sc==='beach'?null:((P.w1-(P.sc==='width'?P.w2:P.w1)*Math.sqrt(P.sc==='shelf'?P.depth:1))/(P.w1+(P.sc==='width'?P.w2:P.w1)*Math.sqrt(P.sc==='shelf'?P.depth:1)))**2});
+setInterval(()=>{if(window.LAB!=='W'&&!workbench.hidden)wbOpen(false);drawWorkbench()},180);
+// Cosmetic flume apparatus. All positions use the existing display scale and bed;
+// these objects do not participate in the wet mask or the numerical solution.
+const apparatus=new THREE.Group();apparatus.name='Laboratory flume (cosmetic)';sc.add(apparatus);
+const metal=new THREE.MeshStandardMaterial({color:0x36536b,metalness:.5,roughness:.48});
+const glass=new THREE.MeshBasicMaterial({color:0x84dffc,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide});
+const rim=new THREE.LineBasicMaterial({color:0x8cbcd2,transparent:true,opacity:.75});
+const markerMat=new THREE.LineBasicMaterial({color:0xffd58a});
+const shaftMat=new THREE.MeshStandardMaterial({color:0xa7bac3,metalness:.75,roughness:.3});
+function flumeBox(w,hh,d,x,y,z,mat){const o=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat);o.position.set(x,y,z);apparatus.add(o);return o}
+function flumeLine(pts,mat){const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p)));const l=new THREE.Line(g,mat);apparatus.add(l);return l}
+const flumeRails=[[],[]],glassBanks=[];
+for(let side=0;side<2;side++){const z=(side?1:-1)*1.51;glassBanks.push(flumeBox(9.04,.84,.018,0,-.12,z,glass));flumeBox(9.08,.055,.065,0,.30,z,metal);flumeBox(9.08,.06,.075,0,-.55,z,metal);for(let i=0;i<5;i++)flumeBox(.048,.85,.05,-4.45+2.225*i,-.125,z,shaftMat);flumeLine([[-4.5,.33,z],[4.5,.33,z]],rim)}
+flumeBox(.06,.11,3.08,-4.49,-.55,0,metal);flumeBox(.06,.11,3.08,4.49,-.55,0,metal);
+const paddle=flumeBox(.035,.57,.85,X(XS),-.23,0,shaftMat);paddle.material=paddle.material.clone();paddle.material.color.setHex(0x7a9ba8);
+const paddleRod=flumeBox(.88,.045,.045,X(XS)-.45,.13,0,shaftMat);
+function junctionMarker(){const o=new THREE.Group();apparatus.add(o);for(const z of [-1.54,1.54]){const k=new THREE.Mesh(new THREE.BoxGeometry(.034,.37,.034),shaftMat);k.position.set(0,.47,z);o.add(k)}const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.65,-1.54),new THREE.Vector3(0,.65,1.54)]),l=new THREE.Line(g,markerMat);o.add(l);return o}
+const junctionStart=junctionMarker(),junctionEnd=junctionMarker();
+// Depth gauge on far bank, scaled to the rendered bed (DD per normalized unit).
+for(let i=0;i<=10;i++){const y=-i*DD/10;flumeLine([[-3.72,y,-1.535],[-3.72+(i%5===0?.22:.11),y,-1.535]],rim)}
+flumeLine([[-3.72,0,-1.535],[-3.72,-DD,-1.535]],rim);
+const tankSwitch=document.createElement('button');tankSwitch.id='w_tank';tankSwitch.textContent='Lab flume';tankSwitch.setAttribute('aria-pressed','true');
+$('views').appendChild(tankSwitch);
+P.tank=true;tankSwitch.onclick=()=>{P.tank=!P.tank;apparatus.visible=P.tank;tankSwitch.setAttribute('aria-pressed',String(P.tank));tankSwitch.textContent=P.tank?'Lab flume':'Scientific view'};
+const syncApparatus=()=>{paddle.scale.z=waterWidth(XS)*S/.85;junctionStart.visible=P.sc!=='straight';junctionStart.position.x=X(X0);junctionEnd.visible=P.sc!=='straight'&&P.prof!=='abrupt';junctionEnd.position.x=X(Math.min(NX-1,X0+P.L))};
+{const old=build;build=function(){old();syncApparatus()}}
+syncApparatus();
+const oldUpdateApparatus=upd;upd=function(){oldUpdateApparatus();if(P.tank){const t=tick*DT,activity=P.cw?1-Math.exp(-t/120):Math.exp(-(((t-3*P.T)/(1.4*P.T))**2));paddle.position.x=X(XS)+.045*Math.sin(2*Math.PI*t/P.T)*activity;paddleRod.position.x=paddle.position.x-.45}};
+
 requestAnimationFrame(loop);
 })();
 </script>
@@ -5413,7 +5782,12 @@ let lang='fr',min=innerWidth<720;try{lang=localStorage.getItem('eb.lang')||'fr';
 const C=2*Math.PI*46,keys=['R','T','A','S'];
 const el=document.createElement('aside');el.id='eb';el.setAttribute('aria-live','off');
 el.innerHTML=`<div class="eh"><span class="et"></span><span class="es"></span><button id="eb_l" title="FR / EN">FR</button><button id="eb_c" aria-expanded="true">–</button></div>
-<div class="emini"></div>
+<div class="emini" aria-label="Live energy summary">
+ <div class="emini-metrics">${['R','T'].map(k=>`<div class="emini-tile" data-mini="${k}" style="--mini-c:${COL[k]}"><span class="emini-lab"><span data-mini-label="${k}"></span><i></i></span><b>—</b></div>`).join('')}</div>
+ <div class="emini-track" aria-hidden="true">${keys.map(k=>`<span data-mini-seg="${k}" style="--mini-c:${COL[k]}"></span>`).join('')}</div>
+ <div class="emini-sub">${['A','S'].map(k=>`<span data-mini="${k}" style="--mini-c:${COL[k]}"><span data-mini-label="${k}"></span> <b>—</b></span>`).join('')}</div>
+ <div class="emini-state wait" aria-live="off">—</div>
+</div>
 <div class="eb2"><div class="etop"><svg viewBox="0 0 120 120" class="edon" aria-hidden="true"><circle cx="60" cy="60" r="46" class="trk"/><g transform="rotate(-90 60 60)">${keys.map(k=>`<circle cx="60" cy="60" r="46" class="seg" data-k="${k}" stroke="${COL[k]}"/>`).join('')}</g><text x="60" y="52" class="ec1">Σ</text><text x="60" y="73" class="ec2">–</text></svg>
 <ul class="erows">${keys.map(k=>`<li data-k="${k}"><i style="background:${COL[k]}"></i><div><b class="n"></b><span class="d"></span></div><em class="v">–</em><svg class="sp" viewBox="0 0 64 18" preserveAspectRatio="none"><polyline fill="none" stroke="${COL[k]}" stroke-width="1.4" stroke-linejoin="round"/></svg></li>`).join('')}</ul></div>
 <div class="eft"></div><details class="ehow"><summary></summary><p class="h1"></p><p class="h2"></p></details></div>`;
@@ -5423,12 +5797,28 @@ const hist={R:[],T:[],A:[],S:[]};
 const nf=(v,d=1)=>{let s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(lang==='fr')s=s.replace('.',',');return s.replace('-','−')};
 const pc=v=>nf(v*100,1)+'\u202f%',dbs=v=>v>5e-4?nf(10*Math.log10(v),2)+' dB':'–';
 function setLang(){const T=TX[lang];q('.et').textContent=T.t;q('#eb_l').textContent=lang.toUpperCase();q('.ehow summary').textContent=T.how;q('.h1').textContent=T.how1;q('.h2').textContent=T.how2;
- keys.forEach(k=>{const li=q(`li[data-k=${k}]`);li.querySelector('.n').textContent=T[k]+' · '+k;li.title=T['h'+k]});q('#eb_c').title=min?T.show:T.hide}
+ keys.forEach(k=>{const li=q(`li[data-k=${k}]`);li.querySelector('.n').textContent=T[k]+' · '+k;li.title=T['h'+k]});q('#eb_c').title=min?T.show:T.hide;
+ const lbl={R:'R · '+T.R,T:'T · '+T.T,A:lang==='fr'?'A abs.':'A absorbed',S:lang==='fr'?'S stock.':'S stored'};keys.forEach(k=>{const e=q('[data-mini-label="'+k+'"]');e.textContent=lbl[k];q('[data-mini="'+k+'"]').title=T['h'+k]})}
 function setMin(){el.classList.toggle('min',min);q('#eb_c').textContent=min?'+':'–';q('#eb_c').setAttribute('aria-expanded',!min);setLang();try{localStorage.setItem('eb.min',min?'1':'0')}catch(e){}}
 q('#eb_l').onclick=()=>{lang=lang==='fr'?'en':'fr';try{localStorage.setItem('eb.lang',lang)}catch(e){};setLang();last=null};
 q('#eb_c').onclick=()=>{min=!min;setMin()};
 let last=null,lastLab=null;
-function draw(){const lab=window.LAB;el.style.display=lab==='M'?'none':'';if(lab==='M')return;
+function compactReading(b,T,sc,status){
+ const value=k=>{const x=b[k];return Number.isFinite(x)&&!(!b.ok&&(b.est||!(b.prog>0)))?x:null},prec=x=>Math.abs(x*100)<1?2:1,positive=k=>Math.max(0,value(k)??0);
+ const denom=Math.max(1,keys.reduce((a,k)=>a+positive(k),0));
+ for(const k of keys){const x=value(k),out=q('[data-mini="'+k+'"] b');out.textContent=x===null?'—':(k==='T'&&b.est?'≈ ':'')+nf(x*100,prec(x))+' %';out.classList.toggle('is-na',x===null);q('[data-mini-seg="'+k+'"]').style.width=(positive(k)>0?positive(k)/denom*100:0)+'%'}
+ const state=q('.emini-state');state.className='emini-state '+sc;
+ // Never imply a 100% measured transmission during settling or for inferred estimates.
+ state.textContent=status;
+ if(b.res!=null&&Number.isFinite(b.res)&&b.ok&&Math.abs(b.res)>.03&&!b.est)state.textContent+=(lang==='fr'?' · écart ':' · gap ')+nf(Math.abs(b.res)*100,1)+'%';
+}
+function compactModes(){
+ if(!document.body.classList.contains('classic-instruments-min')||!window.GF_M)return;
+ const p=window.GF_M().vals,fc=$('v16mfc'),vg=$('v16mvg'),st=$('v16mstate');
+ fc.textContent=Number.isFinite(p.fc)?nf(p.fc,2)+' GHz':'—';vg.textContent=Number.isFinite(p.vg)?nf(p.vg,2)+' c':'—';
+ st.textContent=p.ev?(lang==='fr'?'Sous coupure · évanescent':'Below cutoff · evanescent'):(lang==='fr'?'Mode propagatif':'Propagating mode');st.className='emini-state '+(p.ev?'wait':'live')
+}
+function draw(){const lab=window.LAB;el.style.display=lab==='M'?'none':'';if(lab==='M'){compactModes();return;}
  if(lab!==lastLab){keys.forEach(k=>hist[k].length=0);lastLab=lab}
  const b=lab==='W'?window.EB_W&&EB_W():window.EB_E&&EB_E();if(!b)return;const T=TX[lang];
  const st=q('.es');let sc='';
@@ -5443,7 +5833,7 @@ function draw(){const lab=window.LAB;el.style.display=lab==='M'?'none':'';if(lab
   const h=hist[k],mx=Math.max(.02,...h),pl=li.querySelector('polyline');pl.setAttribute('points',h.map((y,i)=>(i/Math.max(1,89)*64).toFixed(1)+','+(16-y/mx*14).toFixed(1)).join(' '))});
  const tot=has?(b.R+b.T+(b.A||0)+(b.S||0)):null;
  q('.ec2').textContent=has&&b.ok?nf(tot*100,1)+'\u202f%':'–';
- q('.emini').innerHTML=has?keys.filter(k=>k!=='S').map(k=>`<span style="color:${COL[k]}">${k} <b>${pc(v[k])}</b></span>`).join(''):'';
+ compactReading(b,T,sc,st.textContent);
  let ft='';if(has&&b.ok){const gap=b.res!=null?Math.abs(b.res)*100:null;ft=`${T.sum} = <b>${nf(tot*100,1)}\u202f%</b>`+(gap!=null?` · ${T.gap} ${nf(gap,2)}\u202f% <span class="${gap<1?'ok':'bad'}">${gap<1?'✓':'!'}</span>`:'');
   if(b.gam!=null&&isFinite(b.swr))ft+=`<br>${T.ros} <b>${nf(b.swr,2)}</b> · ${T.rip} ±${nf(b.gam*100,1)}\u202f%`}
  q('.eft').innerHTML=ft}
@@ -5451,4 +5841,150 @@ setMin();draw();setInterval(draw,250);
 window.EBHUD={draw};
 })();
 </script>
-</body></html>
+<style>
+#v17reflection .r17values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#v17reflection .r17values>div{background:rgba(255,255,255,.045);border:1px solid #41536a;border-radius:7px;padding:7px 5px;color:#bac6d8;font-size:10px;line-height:1.2}
+#v17reflection .r17values b{display:block;margin-top:5px;font-size:15px;font-variant-numeric:tabular-nums;color:#edf5ff}
+#r17status{font-size:10px;line-height:1.4;margin:7px 0;color:#a9b9ce}
+#r17canvas{display:block;width:100%;aspect-ratio:560/322;height:auto;border:1px solid #35475e;border-radius:8px}
+#v17reflection .r17legend{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10px;margin:8px 0;color:#d4def1}
+#v17reflection .r17legend span:before{content:'';display:inline-block;width:11px;height:3px;border-radius:3px;background:var(--c);vertical-align:middle;margin-right:4px}
+#v17reflection details{font-size:11px;line-height:1.5;color:#b1c1d6;margin-top:8px}
+#v17reflection summary{cursor:pointer;color:#e0e9f8}
+</style><script>// Reflection explorer: explanatory model driven by settled live input-plane power.
+// Separate from FDTD and rendering; no mutation of physical configuration.
+(()=>{
+const $=id=>document.getElementById(id), root=document.createElement('section');
+root.id='v17reflection';root.className='vsection';
+root.innerHTML=`<h3>Reflection explorer <span class="accent">LIVE + MODEL</span></h3>
+<div class="r17values"><div>Reflected power R<b id="r17R">—</b></div><div>Amplitude |Γ|<b id="r17G">—</b></div><div>Standing-wave ratio<b id="r17S">—</b></div></div>
+<div id="r17status" role="status">Waiting for settled input-plane measurement.</div>
+<canvas id="r17canvas" width="560" height="322" aria-label="Illustrative incident and reflected waves, their sum and stationary amplitude envelope"></canvas>
+<div class="r17legend"><span style="--c:#35d39a">Incident →</span><span style="--c:#ff5d73">Reflected ←</span><span style="--c:#e9edf6">Sum</span><span style="--c:#ffca68">Envelope</span></div>
+<label>Model phase <b id="r17phasevalue">0°</b><input id="r17phase" type="range" min="0" max="360" value="0"></label>
+<div class="btns"><button id="r17animate" aria-pressed="true">Animate diagram</button><button id="r17loupe">Open live 3D loupe</button></div>
+<p id="r17note">Normalized, idealized single-mode diagram. Uses measured |Γ|, but the reflected phase is illustrative, not measured. Distance is in guided wavelengths; phase and animation speed are visual only.</p>
+<details><summary>Reading the waves & geometry</summary><p>R = |Γ|² (power fraction). At a voltage/field maximum, amplitudes add; at a minimum, they subtract. Max/min = (1 + |Γ|)/(1 − |Γ|). Complete cancellation requires equal amplitudes. A standing-wave pattern does not absorb energy.</p><p>Field surface height and vector length are normalized visual amplitudes, not guide height. Blue/orange indicate signed field; vector overlays are instantaneous. A material or CAD appearance is not an electromagnetic boundary model.</p></details>`;
+const host=$('v16em'),before=$('v16probes');if(!host||!before)return;host.insertBefore(root,before);
+const cv=$('r17canvas'),ctx=cv.getContext('2d');let phase=0,animate=true,raf=0,last=0;
+const pct=x=>(100*x).toFixed(1)+'%';
+function draw(t){
+raf=requestAnimationFrame(draw);if(root.offsetParent===null||window.LAB!=='E'||t-last<45)return;const dt=last?Math.min(100,t-last):0;last=t;
+if(animate){phase=(phase+dt*.07)%360;$('r17phase').value=Math.round(phase)}$('r17phasevalue').textContent=Math.round(phase)+'°';
+const b=window.EB_E?.(), cfg=window.WL?._dbg?.physicsConfig?.()||{}, supported=b?.ok&&!b.pulse&&!b.est&&!cfg.circ&&Number.isFinite(b.R);
+const g=supported?Math.sqrt(Math.max(0,Math.min(1,b.R))):null;
+$('r17R').textContent=supported?pct(b.R):'—';
+$('r17G').textContent=supported?g.toFixed(3):'—';
+$('r17S').textContent=supported?(g<.999?((1+g)/(1-g)).toFixed(2):'∞'):'—';
+$('r17status').textContent=cfg.circ?'Circular TM₀₁: TE₁₀ diagram unavailable.':b?.pulse?'Continuous wave required for standing-wave model.':supported?'Input-plane FDTD power · normalized single-mode illustration': 'Settling measurement · '+Math.round((b?.prog||0)*100)+'%';
+const W=cv.width,H=cv.height,L=46,R=14,U=28,D=38,w=W-L-R,h=H-U-D, X=x=>L+x*w/2,Y=y=>U+h/2-y*h/4.5;
+ctx.clearRect(0,0,W,H);ctx.fillStyle='#101723';ctx.fillRect(0,0,W,H);ctx.font='17px system-ui';ctx.fillStyle='#a1b3cb';ctx.fillText('Relative field amplitude',L,18);
+ctx.strokeStyle='#29384a';ctx.lineWidth=1;
+for(let x=0;x<=2.01;x+=.25){ctx.beginPath();ctx.moveTo(X(x),U);ctx.lineTo(X(x),H-D);ctx.stroke();if(x%0.5===0){ctx.fillStyle='#a1b3cb';ctx.textAlign='center';ctx.fillText(x.toFixed(1)+'λg',X(x),H-12)}}
+ctx.textAlign='right';for(let y=-2;y<=2;y++){ctx.beginPath();ctx.moveTo(L,Y(y));ctx.lineTo(W-R,Y(y));ctx.stroke();ctx.fillStyle='#a1b3cb';ctx.fillText(y,L-8,Y(y)+5)}ctx.textAlign='left';
+if(g===null){ctx.fillStyle='#a1b3cb';ctx.textAlign='center';ctx.fillText('No valid settled reflection reading',W/2,H/2);ctx.textAlign='left';return}
+const p=phase*Math.PI/180,k=2*Math.PI,I=x=>Math.cos(k*x-p),B=x=>g*Math.cos(k*x+p),A=x=>Math.sqrt(1+g*g+2*g*Math.cos(2*k*x));
+function trace(fn,col,width,dash=[]){ctx.beginPath();for(let j=0;j<=400;j++){const x=j/200; j?ctx.lineTo(X(x),Y(fn(x))):ctx.moveTo(X(x),Y(fn(x)))}ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([])}
+trace(A,'#ffca68',2,[8,5]);trace(x=>-A(x),'#ffca68',2,[8,5]);trace(I,'#35d39a',2.4);trace(B,'#ff5d73',2.4);trace(x=>I(x)+B(x),'#e9edf6',3);
+}
+$('r17animate').onclick=()=>{animate=!animate;$('r17animate').setAttribute('aria-pressed',String(animate))};
+$('r17phase').oninput=e=>{phase=+e.target.value;animate=false;$('r17animate').setAttribute('aria-pressed','false')};
+$('r17loupe').onclick=()=>{const el=$('o_lp');if(el&&el.getAttribute('aria-pressed')!=='true')el.click()};
+window.ReflectionV17={get phase(){return phase},get animated(){return animate}};raf=requestAnimationFrame(draw);
+})();
+
+/* WAVEG comparison workbench. Uses original, independent EM and water solvers. */
+(()=>{
+const $=id=>document.getElementById(id),tabs=$('tabs');
+if(!tabs||!window.WL||!window.WLW)return;
+const launch=document.createElement('button');launch.id='v17compare';launch.textContent='EM ↔ Water';launch.title='Open normalized linked experiments';launch.setAttribute('aria-expanded','false');tabs.insertBefore(launch,$('gfb'));
+const panel=document.createElement('section');panel.id='v17comparepanel';panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Linked EM and water experiments');
+const side=(id,title)=>'<article><h3>'+title+'</h3><div id="lc_'+id+'_setup"></div><div class="lcmetric" id="lc_'+id+'_metrics"></div><canvas id="lc_'+id+'_plot" width="480" height="210" aria-label="Centerline instantaneous field and RMS envelope"></canvas><div id="lc_'+id+'_note"></div></article>';
+panel.innerHTML='<header><div><h2>EM ↔ Water · linked experiments</h2><p>Independent models, common dimensionless comparison.</p></div><button id="lc_close" aria-label="Close linked comparison">×</button></header><div class="lctool"><button id="lc_link">Match water to EM</button><button id="lc_reset">Reset both</button><button id="lc_play" aria-pressed="false">Run both</button><button id="lc_step">Advance ¼ source cycle</button></div><div id="lc_status" role="status"></div><div class="lcgrid">'+side('e','EM waveguide')+side('w','Water flume')+'</div><p class="lccaveat">The curves use x/λ relative to the start of the transition and independently normalized field and envelope snapshots. Not absolute amplitude; relative field/envelope amplitude is illustrative. Cyan: instantaneous field; gold: RMS-derived envelope. R/T/A/S are independent port estimates; S is a signed storage rate. Pulse readings are not full-packet coefficients. Shallow water is non-dispersive and has no fundamental TE₁₀-style cutoff; EM is dispersive near cutoff. Matching profile and L/λ does not imply matching power coefficients.</p>';
+document.body.appendChild(panel);
+let running=false,opened=false,wasE=false,wasW=false,progressE=0,progressW=0;
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
+const perc=x=>Number.isFinite(x)?(x*100).toFixed(2)+'%':'—';
+const profile={abrupt:'Abrupt',lin:'Linear',cos:'Raised cosine',exp:'Exponential',qw:'Quarter-wave'};
+const state=()=>{
+ const d=WL._dbg,c=d.physicsConfig(),w=WLW.P,eg=GF_E(),wg=GF_W(),ew=EB_E(),ww=EB_W();
+ const eLam=eg.vals.vgA>0?eg.vals.lgA/.5715:NaN,eL=d.transitionLen(c.prof),wLam=w.T,wL=w.prof==='abrupt'||w.sc==='straight'?0:w.L;
+ return {c,w,eg,wg,ew,ww,eLam,eL,wLam,wL,eRatio:eL/eLam,wRatio:wL/wLam};
+};
+function displaySide(id,p,b,profileName,setup,L,lam,prog,cw){
+ $('lc_'+id+'_setup').textContent=profileName+' · '+setup+' · upstream λ = '+fmt(lam)+' grid cells · L/λ = '+fmt(L/lam)+' · advanced '+fmt(prog,1)+' source cycles';
+ const usable=b.ok&&cw&&!b.pulse,values=['R','T','A','S','res'];$('lc_'+id+'_metrics').innerHTML=values.map(k=>'<div><small>'+({R:'Reflected',T:'Transmitted',A:'Absorbed',S:'Stored rate',res:'Closure gap'}[k])+'</small><b>'+(!usable?'—':(k==='T'&&b.est?'≈ ':'')+perc(b[k]))+'</b></div>').join('');
+ $('lc_'+id+'_note').textContent=!cw?'Pulse: no integrated full-packet result shown.':!b.ok?'Measuring / inadequate signal · '+fmt((b.prog||0)*100,0)+'% readiness.':b.est?'Estimated from standing wave; T inferred.':Math.abs(b.res)>.03?'Check energy closure before interpreting values.':'Port estimates; interpretation is model-dependent.';
+}
+function plot(id,snap,lambda,transition,scale,color){
+ const cv=$('lc_'+id+'_plot'),g=cv.getContext('2d'),W=cv.width,H=cv.height,lo=-2,hi=3;
+ g.fillStyle='#101c2a';g.fillRect(0,0,W,H);
+ g.strokeStyle='#41546b';g.lineWidth=1;g.beginPath();g.moveTo(30,H/2);g.lineTo(W-12,H/2);g.stroke();
+ const x=v=>30+(v-lo)/(hi-lo)*(W-42),y=v=>H/2-v*(H-48)/2;
+ if(!Number.isFinite(lambda)||lambda<=0)return;
+ const mark=x(0);g.strokeStyle='#8cabc8';g.beginPath();g.moveTo(mark,16);g.lineTo(mark,H-28);g.stroke();
+ g.fillStyle='#91abc6';g.font='11px sans-serif';for(let i=lo;i<=hi;i++)g.fillText(String(i),x(i)-3,H-8);g.fillText('x/λ',W-36,14);
+ const A=snap.axis||[],E=snap.xy?.[0]?.series?.[0]?.pts||[],end=snap.axisX?.[1]||1;
+ let max=Math.max(1e-9,...E.map(v=>Math.abs(v[1])),...Array.from(A,Math.abs));
+ function line(pts,col){g.beginPath();let started=false;for(const [a,b] of pts){if(!Number.isFinite(a)||!Number.isFinite(b)||a<lo||a>hi)continue;started?g.lineTo(x(a),y(b/max)):g.moveTo(x(a),y(b/max));started=true}g.strokeStyle=col;g.lineWidth=1.6;g.stroke()}
+ line(Array.from(A,(b,i)=>[(i/A.length*end/scale-transition)/lambda,b]),color);
+ line(E.map(([a,b])=>[(a/scale-transition)/lambda,b]),'#ffd47a');
+ line(E.map(([a,b])=>[(a/scale-transition)/lambda,-b]),'#ffd47a');
+}
+function refresh(){
+ if(!opened)return;
+ const a=state(),{c,w,eg,wg,ew,ww,eLam,eL,wLam,wL}=a;
+ displaySide('e',eg,ew,profile[c.prof]||c.prof,c.f.toFixed(2)+' GHz'+(c.circ?' · TM₀₁':' · TE₁₀'),eL,eLam,progressE,$('mode').value==='cw');
+ displaySide('w',wg,ww,profile[w.prof]||w.prof,w.sc+' · T='+w.T+' normalized',wL,wLam,progressW,w.cw);
+ plot('e',eg,eLam,160,.5715,'#5ee1ff');plot('w',wg,wLam,120,1,'#60dfcb');
+}
+const setPlay=(id,v)=>{const b=$(id);if((b.getAttribute('aria-pressed')==='true')!==v)b.click()};
+function setControl(id,v,kind='change'){const b=$(id);b.value=String(v);b['on'+kind]?.({target:b})}
+function runCycle(fraction){
+ const a=state(),ne=Math.max(1,Math.round(fraction*600/(a.c.f*.5715))),nw=Math.max(1,Math.round(fraction*a.w.T/.5));
+ WL._dbg.run(ne);WLW.run(nw);progressE+=ne*a.c.f*.5715/600;progressW+=nw*.5/a.w.T;
+}
+function refreshModels(){try{WL._dbg.modes();WLW.refreshComparison?.()}catch(e){}}
+function resetBoth(){$('lc_step').disabled=false;$('rst').click();$('w_rst').click();progressE=progressW=0;refresh()}
+$('lc_reset').onclick=()=>{running=false;$('lc_play').textContent='Run both';$('lc_play').setAttribute('aria-pressed','false');resetBoth();$('lc_status').textContent='Both independent simulations restarted.'};
+$('lc_link').onclick=()=>{
+ const a=state(),{c,w,eRatio}=a,b=$('w_L');
+ if(c.circ||c.rev||c.slOn||c.irOn||!['abrupt','lin','cos'].includes(c.prof)||!Number.isFinite(eRatio)){ $('lc_status').textContent='Link requires a propagating rectangular EM expansion, without iris/slab, and abrupt/linear/cosine profile.';return}
+ const desired=eRatio*w.T,lo=Number(b.getAttribute('min')),hi=Number(b.getAttribute('max'));
+ if(c.prof!=='abrupt'&&(desired<lo||desired>hi)){ $('lc_status').textContent='Cannot match L/λ inside water taper slider bounds; adjust EM frequency/length or water period first.';return}
+ running=false;$('lc_play').textContent='Run both';$('lc_play').setAttribute('aria-pressed','false');
+ setControl('w_sc','width');setControl('w_prof',c.prof);if(c.prof!=='abrupt')setControl('w_L',Math.round(desired),'input');
+ setControl('w_mode',$('mode').value);resetBoth();$('lc_status').textContent='Matched expansion, profile, excitation and L/λ (within water grid rounding). Width ratios remain independent.';
+};
+$('lc_step').onclick=()=>{if(running)return;runCycle(.25);refresh()};
+$('lc_play').onclick=()=>{running=!running;$('lc_play').textContent=running?'Pause both':'Run both';$('lc_play').setAttribute('aria-pressed',String(running));$('lc_step').disabled=running};
+function open(){
+ if(opened)return;opened=true;wasE=$('play').getAttribute('aria-pressed')==='true';wasW=$('w_play').getAttribute('aria-pressed')==='true';setPlay('play',false);setPlay('w_play',false);panel.hidden=false;launch.setAttribute('aria-expanded','true');$('lc_status').textContent='Existing experiments loaded. Reset both to begin a common clock.';progressE=progressW=0;refresh()
+}
+function close(){opened=false;running=false;panel.hidden=true;launch.setAttribute('aria-expanded','false');$('lc_play').textContent='Run both';$('lc_play').setAttribute('aria-pressed','false');$('lc_step').disabled=false;setPlay('play',wasE);setPlay('w_play',wasW);refreshModels();launch.focus?.()}
+launch.onclick=()=>opened?close():open();$('lc_close').onclick=close;document.addEventListener('keydown',e=>{if(opened&&e.key==='Escape')close()});
+setInterval(()=>{if(!opened)return;if(running)runCycle(.1);refresh()},100);
+window.WLCOMP={state,open,close,refresh,runCycle};
+})();
+
+</script><style>
+#v17comparepanel{position:fixed;z-index:20000;inset:0;background:#09121fec;color:#e4f0ff;padding:clamp(14px,3vw,35px);overflow:auto;box-sizing:border-box;overscroll-behavior:contain}
+#v17comparepanel[hidden]{display:none}
+#v17comparepanel header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+#v17comparepanel h2,#v17comparepanel h3{margin:0 0 8px;color:#f2f7ff}
+#v17comparepanel p{color:#a9c4dc;line-height:1.5;margin:8px 0}
+#v17comparepanel button{padding:9px 12px;color:#e4f0ff;background:#172b40;border:1px solid #45647e;border-radius:8px;cursor:pointer}
+#v17comparepanel button[aria-pressed=true]{background:#2a586b}
+#v17comparepanel button:disabled{opacity:.5}
+#v17comparepanel .lctool{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+#lc_status{min-height:2em;color:#f9d387;font-size:13px}
+#v17comparepanel .lcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#v17comparepanel article{border:1px solid #425875;padding:14px;border-radius:12px;background:#132035;font-size:13px;color:#bcd0e4}
+#v17comparepanel .lcmetric{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:12px 0}
+#v17comparepanel .lcmetric div{background:#22344b;border-radius:7px;padding:9px 6px}
+#v17comparepanel .lcmetric small{display:block;font-size:10px}
+#v17comparepanel .lcmetric b{font-size:16px;color:white}
+#v17comparepanel canvas{width:100%;height:auto;display:block;border:1px solid #425875;margin:9px 0}
+#v17comparepanel .lccaveat{max-width:960px}
+@media(max-width:740px){#v17comparepanel .lcgrid{grid-template-columns:1fr}}
+</style></body></html>

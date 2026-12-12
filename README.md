@@ -1,3 +1,40 @@
 # WAVEG
 
-Offline electromagnetic waveguide and water-wave laboratory. Development baseline is being imported from the existing WAVEG releases.
+<p align="center"><img src="assets/logo.webp" width="160" alt="WAVEG emblem"></p>
+
+**Interactive electromagnetic waveguide and water-wave laboratory.** Explore reflection, interference, impedance matching, and energy transport with separate reduced numerical models. Designed for offline use and scientific demonstrations.
+
+## Run
+
+Download [`index.html`](index.html) and open it in a current WebGL-capable desktop browser. No server, account, API or internet connection is required. The original Three.js r128 and GLTFLoader are embedded under MIT terms. Glass and Docked workspaces are interchangeable; fold the controls or minimize instruments to keep live R/T/A/storage metrics visible.
+
+## What's new in v17–v18
+
+- **Materials lab:** smooth-wall conductor estimates (PEC, silver, copper, aluminium, gold, brass, stainless, tungsten, bronze, titanium and custom conductivity), physical dielectric insert presets and adjustable permittivity, loss and length. Wall conductor selection changes appearance and analytical attenuation estimates; the live wall boundary remains ideal PEC. The dielectric insert is actually represented in the field solver.
+- **Reflection explorer:** incident, reflected, combined and standing-wave-envelope diagram driven by settled measured reflection magnitude. The phase is illustrative, not a measured complex S-parameter.
+- **Water workbench:** straight reference, width/depth/friction/amplitude experiment controls, optional cosmetic 3D flume, selectable field layers, slices, probes, time histories, single step and snapshot. Analytic long-wave abrupt prediction is distinct from numerical flux data.
+- **Linked EM ↔ Water comparison:** independent models on a common source-cycle clock, shared profile/dimensionless taper matching for supported cases, normalized plots and independent R/T/A/S.
+- **Broadband optimizer:** rank length/profile combinations over a frequency band, compare candidate curves, export CSV, and apply supported designs for independent numerical validation. Three experimental profiles remain analytical only.
+- **Branding:** supplied monochrome emblem, embedded in the offline document and retained as an original asset.
+
+## Reproduce the standalone build
+
+From the repository root (Python 3 and Node.js):
+
+```sh
+python3 work/patch.py
+python3 work/extract-scripts.py
+npm install --prefix work
+FAST=1 node work/test.cjs
+V17_ONLY=1 node work/test.cjs
+```
+
+Omit `FAST=1` for the longer legacy sweep regression. `LAYOUT_ONLY=1`, `MOBILE=1` and `INITIAL_LAYOUT=docked` isolate layout tests. The source is structured as the original base HTML plus reproducible patches and pinned renderer code; generated `index.html` is the distributable. Keep edits in the source modules, not only the generated HTML.
+
+## Model limitations
+
+- EM is a reduced rectangular TE₁₀ / circular TM₀₁ model, not general full 3D Maxwell FDTD. Smooth nonmagnetic conductor attenuation is a separate uniform-guide approximation; live reflections and transmission do not include finite wall conductivity. Dielectrics are finite axial inserts, not arbitrary whole-guide fills or dispersive models.
+- Water uses a linear normalized shallow-water model, fixed shoreline and bathymetry. No turbulence, wetting/drying, physical breaking or deep-water dispersion. Foam and lab apparatus are cosmetic. Pulse R/T is withheld until reliable integrated-energy accounting is implemented.
+- Measurement estimates carry settling and closure qualifiers. No forced 100% normalization. The DOM/Canvas regression suite uses CPU physics and Three.js geometries, with a mocked WebGL renderer; actual GPU appearance and performance need browser verification.
+
+See [development roadmap](ROADMAP.md) and [previous handoff](dist/HANDOFF-v16.md) for historical context.

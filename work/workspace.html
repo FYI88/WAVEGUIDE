@@ -1,0 +1,49 @@
+<div id="v16brand"><div class="mark" aria-hidden="true">∿</div><div><strong>WAVEG</strong><small id="v16brandmode">GLASS WORKSPACE · V16.2</small></div></div>
+<div id="wlframe"><div class="viewport-title" id="v16viewtitle">EM · LIVE FDTD</div><div class="viewport-help"><span>Drag to orbit · Scroll to zoom</span><span id="v16viewmode">ELECTROMAGNETIC FIELD</span></div></div>
+<div id="v16status"><span id="v16statusleft"><strong>READY</strong> &nbsp; Initializing the simulation</span><span id="v16statusright">LOCAL SIMULATION · REDUCED 2D MODEL · V16.2</span></div>
+<aside id="v16right" aria-label="Instruments">
+ <div id="v16inshead"><strong>Instruments</strong><button type="button" id="v16tools" aria-controls="v16em" aria-expanded="false" aria-pressed="false">Tools</button><button type="button" id="v16min" aria-label="Minimize instruments" aria-expanded="true">−</button></div>
+ <div id="v16modecompact" aria-label="Compact mode measurements"><div class="emini-metrics"><div class="emini-tile"><span class="emini-lab">Cutoff f<sub>c</sub></span><b id="v16mfc">—</b></div><div class="emini-tile"><span class="emini-lab">Group v<sub>g</sub></span><b id="v16mvg">—</b></div></div><div class="emini-state" id="v16mstate">Analytical mode</div></div>
+ <div id="v16em">
+  <section class="vsection" id="v16render"><h3>Viewport controls <span class="accent">3D</span></h3>
+   <div class="btns"><button id="v16glow" aria-pressed="true">Field glow</button><button id="v16grid" aria-pressed="true">Grid</button><button id="v16scale" aria-pressed="false" title="Use the physical WR-90 height and scale height proportionally with width">True height</button></div>
+   <label>Render quality <select id="v16quality" aria-label="Render quality"><option value="1">Balanced</option><option value="2">High DPI</option><option value=".65">Performance</option></select></label>
+   <div class="btns"><button id="v16clip" aria-pressed="false">Axial cutaway</button><button id="v16flip" aria-pressed="false" title="Reverse the clipping direction">Reverse cut</button></div>
+   <label>Cut position <b id="v16clipval">91 mm</b><input id="v16clipx" type="range" min="0" max="440" value="160"></label>
+   <p>The cutaway and height controls only change rendering, not the FDTD geometry.</p>
+  </section>
+  <section class="vsection" id="v16probes"><h3>Field inspector <span class="accent">LIVE</span></h3>
+   <div class="btns"><button data-field="off" aria-pressed="true">Surface</button><button data-field="E" aria-pressed="false">E vectors</button><button data-field="H" aria-pressed="false">H vectors</button><button data-field="S" aria-pressed="false">E × H</button></div>
+   <label>Overlay size <b id="v16vecval">1.0×</b><input id="v16vecsize" type="range" min=".3" max="2" step=".1" value="1"></label>
+   <button id="v16sliceon" aria-pressed="false">Cross-section plane</button>
+   <label>Axial station <b id="v16xval">91.4 mm</b><input id="v16x" type="range" min="1" max="438" value="160"></label>
+   <div class="btns"><button data-station="input">Input</button><button data-station="transition">Transition</button><button data-station="output">Output</button><button id="v16pick" aria-pressed="false">Pick in 3D</button></div>
+   <select id="v16quantity" aria-label="Cross-section quantity"><option value="E">Signed electric field</option><option value="H">Magnetic magnitude</option><option value="S">Axial power flow</option><option value="U">Field energy density</option></select>
+   <canvas id="v16slice" width="280" height="172" aria-label="Cross-section field plot"></canvas>
+   <div id="v16metrics"><div>PEAK |E|<b id="v16ep">—</b></div><div>PEAK |H|<b id="v16hp">—</b></div><div>NET Sₓ<b id="v16sp">—</b></div><div>LOCAL WIDTH<b id="v16wp">—</b></div></div>
+   <p id="v16fieldnote">Normalized field units · H-plane extrusion, not full 3D FDTD. Instantaneous power flow includes reactive fields near discontinuities.</p>
+  </section>
+  <section class="vsection" id="v16optimizer"><h3>Matching assistant <span class="accent">THEORY</span></h3>
+   <p>Rank transition geometries by worst reflected power over a selected band. Reduced single-mode model; validate a finalist with the FDTD sweep.</p>
+   <label>Band start (GHz) <input id="v16flo" type="number" min="4.5" max="14" step=".1" value="7"></label>
+   <label>Band end (GHz) <input id="v16fhi" type="number" min="4.5" max="14" step=".1" value="8.2"></label>
+   <label>Max taper (mm) <b id="v16maxval">85.7 mm</b><input id="v16maxl" type="range" min="10" max="150" value="150"></label>
+   <button id="v16rank">Find best matching transition</button><div id="v16rankresult" role="status"></div>
+  </section>
+  <section class="vsection" id="v16export"><h3>Experiment files <span class="accent">LOCAL</span></h3>
+   <div class="btns"><button id="v16save">Save setup</button><button id="v16load">Load setup</button><button id="v16png">Capture PNG</button></div>
+   <input type="file" id="v16exportinput" accept=".json,application/json" tabindex="-1" aria-label="Load experiment JSON">
+   <p id="v16filestatus" role="status">Save reproducible model settings or export the central viewport as an image. CAD references and field history are not embedded.</p>
+  </section>
+  <section class="vsection" id="v16asset"><h3>CAD reference <span class="accent">GLB</span></h3>
+   <button class="filelabel" id="v16import" style="width:100%;height:auto">Choose an embedded .glb model</button><input type="file" id="v16file" accept=".glb,model/gltf-binary">
+   <p id="v16assetstatus" role="status">Load a self-contained model from your device. Nothing is uploaded.</p>
+   <div class="btns"><button id="v16assetview" aria-pressed="false" disabled>Reference only</button><button id="v16remove" disabled>Remove</button></div>
+   <label>Scale <b id="v16assetScaleVal">1.0×</b><input id="v16assetScale" type="range" min=".1" max="2" step=".05" value="1"></label>
+   <label>Rotation Y <b id="v16assetRotVal">0°</b><input id="v16assetRot" type="range" min="-180" max="180" value="0"></label>
+   <label>Axial offset <b id="v16assetOffsetVal">0.0</b><input id="v16assetOffset" type="range" min="-5" max="5" step=".1" value="0"></label>
+   <p>CAD models are visual references, auto-fitted to the guide. They do not replace the solver mask.</p>
+  </section>
+ </div>
+ <section class="vsection" id="v16mode-note"><h3>Dispersion analysis</h3><p>Analytical mode view: compare phase and group velocity or explore cutoff. Open Dashboard for the full set of curves.</p></section>
+</aside>

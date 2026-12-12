@@ -1,0 +1,37 @@
+/* WAVEG v16.2: compact energy telemetry; same live source as the expanded HUD. */
+#v16right #eb .emini{display:none;margin:6px 0 0;gap:7px;flex-wrap:initial;font:11px var(--font)}
+#v16right #eb.min .emini{display:grid}
+#v16right #eb .emini-metrics,#v16modecompact .emini-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#v16right #eb .emini-tile,#v16modecompact .emini-tile{display:flex;min-width:0;flex-direction:column;gap:3px;padding:7px 8px 6px;border:1px solid rgba(145,191,233,.14);background:rgba(6,16,29,.54);border-radius:7px}
+#v16right #eb .emini-tile[data-mini="R"]{border-color:#ff5d733b}
+#v16right #eb .emini-tile[data-mini="T"]{border-color:#35d39a3b}
+#v16right #eb .emini-lab,#v16modecompact .emini-lab{display:flex;align-items:center;justify-content:space-between;gap:4px;font:600 9px var(--font);color:#9fb4cc;letter-spacing:.035em;white-space:nowrap}
+#v16right #eb .emini-lab i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--mini-c)}
+#v16right #eb .emini-tile b,#v16modecompact .emini-tile b{font:650 17px var(--mono);letter-spacing:-.045em;color:var(--mini-c,#d7edff);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v16right #eb .emini-tile b.is-na{color:#7891a8}
+#v16right #eb .emini-track{height:4px;overflow:hidden;display:flex;gap:1px;border-radius:9px;background:rgba(146,170,196,.14)}
+#v16right #eb .emini-track span{height:100%;flex:none;width:0%;background:var(--mini-c);transition:width .17s linear}
+#v16right #eb .emini-sub{display:flex;align-items:center;justify-content:space-between;gap:4px;font:10px var(--mono);font-variant-numeric:tabular-nums;color:#9eb2c8}
+#v16right #eb .emini-sub span{white-space:nowrap}
+#v16right #eb .emini-sub b{font:600 10px var(--mono);color:var(--mini-c)}
+#v16right #eb .emini-state,#v16modecompact .emini-state{font:10px/1.3 var(--font);color:#a9c1d8;display:flex;align-items:center;gap:6px}
+#v16right #eb .emini-state::before,#v16modecompact .emini-state::before{content:'';width:6px;height:6px;border-radius:50%;flex:none;background:#35d39a}
+#v16right #eb .emini-state.wait::before,#v16modecompact .emini-state.wait::before{background:#ffb454}
+#v16right #eb .emini-state.est::before{background:#a78bfa}
+#v16right #eb .emini-state.wait{color:#f3c18e}
+#v16right #eb .emini-state.est{color:#c7b7fb}
+#v16right #v16modecompact{display:none;padding:3px}
+#v16modecompact .emini-tile{--mini-c:#5ee1ff}
+#v16modecompact .emini-state{margin-top:8px}
+/* Panel minimization keeps the mini telemetry visible; focus/Hide still removes the panel. */
+body.classic-layout.classic-instruments-min #v16right{width:min(254px,calc(100vw - 20px));max-height:calc(100vh - var(--top) - var(--bottom) - 12px)!important;padding:7px 9px;background:rgba(9,17,30,.68)}
+body.classic-layout.classic-instruments-min:not(.lab-M) #v16right>#eb{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important}
+body.classic-layout.classic-instruments-min #v16right #eb>.eh,body.classic-layout.classic-instruments-min #v16right #eb>.eb2{display:none!important}
+body.classic-layout.classic-instruments-min #v16right #eb .emini{display:grid!important;margin:3px 0 1px}
+body.classic-layout.lab-M.classic-instruments-min #v16right>#v16modecompact{display:block!important}
+body.classic-layout.lab-M.classic-instruments-min #v16right>#eb{display:none!important}
+body.classic-layout.lab-M.classic-instruments-min #v16right{top:var(--top)!important}
+@media(max-width:800px){body.classic-layout.classic-instruments-min #v16right{width:min(238px,calc(100vw - 16px));max-height:max(120px,calc(100dvh - var(--top) - 36vh - 56px))!important}
+ body.classic-layout.classic-instruments-min.controls-off #v16right{max-height:54vh!important}
+ #v16right #eb .emini-tile b,#v16modecompact .emini-tile b{font-size:15px}
+}

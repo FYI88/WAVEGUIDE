@@ -1,0 +1,6 @@
+work/node_modules/
+work/script[0-9]*.js
+__pycache__/
+*.pyc
+dist/WAVEG-v*.html
+*.zip
