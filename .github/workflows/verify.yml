@@ -1,0 +1,32 @@
+name: WAVEG verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate offline app and check deterministic build
+        run: |
+          python3 work/patch.py
+          git diff --exit-code -- index.html
+          python3 work/extract-scripts.py
+      - name: Install test dependencies
+        run: npm install --prefix work --no-audit --no-fund
+      - name: CPU and DOM regression
+        run: FAST=1 node work/test.cjs
+      - name: Materials and water experiments
+        run: V17_ONLY=1 node work/test.cjs
+      - name: Docked narrow workspace
+        run: MOBILE=1 INITIAL_LAYOUT=docked LAYOUT_ONLY=1 node work/test.cjs
