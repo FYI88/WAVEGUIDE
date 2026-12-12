@@ -1,0 +1,43 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_ORG_ID: team_z7VV3K476B6OvUg0gZcj5JQt
+      VERCEL_PROJECT_ID: prj_lnrGwZOz0sTpNcQhaBAWRDVnohvB
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish newest standalone build as index.html
+        run: |
+          latest=$(ls dist/WaveG-*.html | sort -V | tail -1)
+          echo "Publishing $latest"
+          cp "$latest" index.html
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Deploy production to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing VERCEL_TOKEN repository secret"
+            exit 1
+          fi
+          npx --yes vercel@48 --prod --yes --token "$VERCEL_TOKEN" --archive=tgz
