@@ -1,0 +1,33 @@
+name: WAVEG real-browser smoke
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium-webgl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser-test dependency
+        run: npm install --prefix "$RUNNER_TEMP/waveg-browser" --no-audit --no-fund playwright@1.51.1
+      - name: Install genuine Chromium and system dependencies
+        run: '"$RUNNER_TEMP/waveg-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Desktop and mobile WebGL smoke
+        env:
+          NODE_PATH: ${{ runner.temp }}/waveg-browser/node_modules
+          REQUIRE_GPU_EVALUATOR: "1"
+          BROWSER_ARTIFACTS: ${{ runner.temp }}/waveg-browser-artifacts
+        run: node work/browser-test.cjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: waveg-chromium-screenshots
+          path: ${{ runner.temp }}/waveg-browser-artifacts
+          if-no-files-found: warn

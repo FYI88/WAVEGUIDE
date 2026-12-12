@@ -40,6 +40,19 @@ function providers(){for(const k of['E','W','M']){const p=sandbox['GF_'+k]();ass
  console.log('BOOT OK', sandbox.THREE.REVISION, !!sandbox.WL, !!sandbox.WL.v16);
  const W=sandbox.WL,d=W._dbg,v=W.v16;
  assert.equal(d.sims.length,5);
+ if(process.env.V20_ONLY){
+  assert(W.taperLoss&&W.taperLossUI&&sandbox.WAVEGGPU);
+  W.preset('text');const before=JSON.stringify(d.physicsConfig());W.materials.setWall('copper');
+  const cfg=W.taperLossUI.geometry();assert(!cfg.reason&&cfg.model.sigma===58e6&&cfg.model.gridSections.length>0);
+  const r=W.taperLoss.solve(cfg.model),pec=W.taperLoss.solve({...cfg.model,sigma:Infinity});assert(r.valid&&pec.valid&&r.A>0&&pec.A===0&&Math.abs(r.res)<1e-12);
+  assert(q('taperloss20geom').textContent.includes('58.00'));assert(!q('taperloss20csv').disabled);
+  W.materials.setWall('pec');assert(q('taperloss20geom').textContent.includes('PEC'));assert.equal(JSON.stringify(d.physicsConfig()),before);
+  W.materials.setWall('copper');q('mat17insert').value='ptfe';ev('mat17insert','change');assert(q('taperloss20csv').disabled);assert(W.taperLossUI.geometry().reason);
+  q('mat17insert').value='air';ev('mat17insert','change');assert(!q('taperloss20csv').disabled);
+  assert(q('gpu20result').textContent.includes('Not executed'));assert.equal(typeof sandbox.WAVEGGPU.run,'function');
+  console.log('V20 taper UI, physics independence, unsupported-state gate and GPU opt-in PASS',JSON.stringify({R:r.R,T:r.T,A:r.A,pecR:pec.R,pecT:pec.T,res:r.res}));
+  return;
+ }
  if(process.env.V19_ONLY){
   assert(W.fill&&W.wallLoss&&W.numericValidation&&sandbox.WaterValidation&&sandbox.WAVEGPerf);
   const f=W.fill.modal(.02286,8e9,4);assert(f.propagating&&Math.abs(f.fc-299792458/(4*.02286))<1e-3);

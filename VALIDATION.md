@@ -52,3 +52,33 @@ Straight-case reflection below 3% and negligible higher-mode power, finite modal
 - Nonmagnetic uniform nondispersive fill obeys Maxwell scaling: physical frequency is equivalent air frequency divided by √εr; time is multiplied by √εr; for the same electric field H is multiplied by √εr. The normalized power ratios are invariant. The private FDTD run freezes the geometry, clears finite inserts and irises, and uses the same validated port screening. The live air-port model remains unchanged.
 - Test: cosine taper, length 150 cells, ratio 1.525, εr=2.1, physical design frequency 7.8/√2.1 GHz and 61 physical samples over [7, 8.2]/√2.1 GHz. Physical input cutoff 4.414605439 GHz (discrete model). Two independent 8000-step sweeps: all 61 samples usable, maximum R power difference versus the equivalent air problem 9.5409791e-17. This confirms the scaling and frozen solver plumbing, not independent Maxwell mesh convergence or finite-conductivity validation.
 - Adaptive render resolution restores the original renderer pixel ratio when switching back to workspace-default mode, including after a lab switch.
+
+## v20 matched-geometry live-water refinement audit
+
+14 zero-friction CW runs, period 60, upstream ports x=70/85/100, downstream x=132/150/175 (abrupt) or 220/235/250 (cosine L=80). Physical grid/source strip/sponge extent held fixed; sponge damping and source increment time-scaled; 1800 normalized units warm-up + 480 sample duration. Refined extraction modifies the live wet-mask and staggered update only for scale and timestep; visual arrays stubbed. Upstream R ranges across three ports, downstream higher-mode fractions are forward-power fractions. Values in percent.
+
+| Configuration | dx, dt | R at upstream ports | Downstream higher-mode forward fraction |
+|---|---|---:|---:|
+| Straight | 1, .5 | 1.7338 | negligible |
+| Straight | 1, .25 | 1.7841 | negligible |
+| Straight | .5, .25 | 1.5127 | negligible |
+| Abrupt width | 1, .5 | 1.7572–1.7642 | 56.91–56.96 |
+| Abrupt width | 1, .25 | 1.8129–1.8203 | 56.88–56.93 |
+| Abrupt width | .5, .25 | 1.6490–1.6555 | 56.10–56.16 |
+| Abrupt width | .5, .125 | 1.6726–1.6793 | 56.09–56.14 |
+| Abrupt shelf | 1, .5 | 7.3599 | negligible |
+| Abrupt shelf | 1, .25 | 7.3542 | negligible |
+| Abrupt shelf | .5, .25 | 7.4855 | negligible |
+| Cosine width | 1, .5 | 1.2557–1.2565 | 2.984–2.986 |
+| Cosine width | .5, .25 | .9963–.9971 | 2.796–2.799 |
+| Cosine shelf | 1, .5 | .05818 | negligible |
+| Cosine shelf | .5, .25 | .04724 | negligible |
+
+All finite-flux and control assertions passed. The width expansion excites substantial higher-order forward power, unlike the cosine taper at this particular period/geometry. R is local backward/forward power, not isolated junction reflection. Straight-guide R is nonzero because of finite-domain measurement/echo effects; compare trends, not universal taper superiority. One spatial doubling and zero friction do not establish full convergence. Reproduce: `node work/live-water-refinement-test.cjs`.
+
+## v20 conductor taper and GPU feasibility
+
+- Physically motivated *reduced* rectangular TE10 taper model: standard smooth-wall weak-loss attenuation, PEC real modal impedance and propagation phase, ideal lossless reciprocal scalar junctions. Distributed attenuation is applied with complex propagation, independently summing forward and backward power losses per section. This is not FDTD or a full local electromagnetic heat-field solution. Omitted: reactive conductor phase correction, junction/edge losses, evanescent and higher-mode coupling, roughness. Screens near cutoff, skin depth and weak-loss limits; flags higher-mode bands.
+- Unit tests passed: uniform-guide analytic R/T/A for five terminations, all seven model profiles with PEC/copper/stainless and four loads, abrupt power formula, independent lossless single-layer closed-form interference, cutoff rejection, section-count refinement and sampled-grid section override. UI test froze live physics while selecting copper/PEC and verified unsupported dielectric insert readiness. For the default text cosine taper with copper: R=0.1940515%, T=99.7047341%, A=0.1012144%; PEC R=0.1941611%, T=99.8058389%, A=0; residual 3.10e-15 (within the reduced cascade).
+- Isolated GPU evaluator: CPU seed and 100 periodic flat-bottom stencil steps preserve total elevation within 1e-4; comparator rejects wrong values and NaNs. WebGL2 RGBA32F ping-pong implementation requires EXT_color_buffer_float; compares 100-step readback to CPU within max absolute 2e-5 and normalized RMS 1e-4. No live state changed; actual GPU/GL execution not yet confirmed locally. Real Chromium software-WebGL workflow added; not hardware acceleration or visual verification yet.
+- Local FAST DOM/CPU regression and v20 UI integration test passed, all inline scripts parsed. Local Chromium binary missing and browser downloads returned HTTP errors. CI will attempt independent genuine Chromium tests on desktop and touch/mobile viewports, capturing real draw counts, context details, observed frame intervals and screenshots; no claim yet on the outcome.

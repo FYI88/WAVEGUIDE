@@ -123,14 +123,15 @@ exec(Path('work/water-validation-patch.py').read_text())
 if Path('work/comparison-patch.py').exists(): exec(Path('work/comparison-patch.py').read_text())
 exec(Path('work/pulse-hud-patch.py').read_text())
 exec(Path('work/performance-patch.py').read_text())
+exec(Path('work/gpu-eval-patch.py').read_text())
 # Supplied logo: embed the small rendition for offline operation, retain original in assets/.
 logo='data:image/webp;base64,'+base64.b64encode(Path('assets/logo-mark.webp').read_bytes()).decode('ascii')
 replace('<div class="mark" aria-hidden="true">∿</div>', '<div class="mark"><img alt="WAVEG emblem" src="'+logo+'"></div>')
 replace('</head>', '<link rel="icon" href="'+logo+'" type="image/webp"><style>#v16brand .mark{overflow:hidden;background:radial-gradient(ellipse at center,#1a3340,#080d14 75%);border:1px solid #51758a;box-shadow:0 0 14px #50c9df29;padding:0}#v16brand .mark img{height:100%;width:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 4px #c2f2ff60)}</style></head>')
-s=s.replace('V16.2','V19.1').replace("v16.2 · bilan", "v19.1 · bilan")
+s=s.replace('V16.2','V20').replace("v16.2 · bilan", "v20 · bilan")
 # final footer
 replace('</body></html>','</body></html>') if '</body></html>' in s else None
 p=Path('index.html');p.write_text(s)
 Path('dist').mkdir(exist_ok=True)
-Path('dist/WAVEG-v19.1.html').write_text(s)
+Path('dist/WAVEG-v20.html').write_text(s)
 print(p, p.stat().st_size)

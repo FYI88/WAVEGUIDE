@@ -130,3 +130,8 @@ body.reference-only #rl,body.reference-only .rtag{display:none!important}
 #v16right .vsection .filelabel:focus-within{outline:2px solid #5ee1ff}
 #v16exportinput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(max-width:800px){body.lab-M #m_ins{top:112px!important}#wlframe .viewport-help span:first-child{display:none}#wlframe .viewport-help{justify-content:flex-end}}
+
+/* Keep every workspace action on the same scrollable row (especially narrow touch screens). */
+#tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+#tabs button:focus-visible,#v16right button:focus-visible,.vsection button:focus-visible{outline:2px solid #72dfff;outline-offset:-2px}
+@media(max-width:800px){#tabs{overscroll-behavior-inline:contain;scrollbar-width:thin;touch-action:pan-x}}
