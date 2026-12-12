@@ -26,8 +26,8 @@ async function run() {
       args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
     });
     for (const [name, opts] of [
-      ['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }],
-      ['mobile', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
+      ['mobile', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
+      ['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }]
     ]) {
       const context = await browser.newContext(opts);
       try {
@@ -122,6 +122,13 @@ async function run() {
           assert(await page.locator('#v16brand img').evaluate(img => img.complete && img.naturalWidth > 0 && img.src.startsWith('data:image/')));
           await show('#v16brand img');
           await pressed('#v16glass', true);
+          if(opts.hasTouch){
+            const nav=await page.evaluate(()=>{
+              const t=document.getElementById('tabs'), b=t.querySelector('[data-lab="E"]').getBoundingClientRect(),r=t.getBoundingClientRect();
+              return {justify:getComputedStyle(t).justifyContent,scrollWidth:t.scrollWidth,clientWidth:t.clientWidth,buttonLeft:b.left,navLeft:r.left,buttonRight:b.right,navRight:r.right};
+            });
+            assert(nav.justify==='flex-start'&&nav.scrollWidth>nav.clientWidth&&nav.buttonLeft>=nav.navLeft&&nav.buttonRight<=nav.navRight,JSON.stringify(nav));
+          }
           await visibleCanvas('c');
           await shot('glass-em');
 

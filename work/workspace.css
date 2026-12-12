@@ -132,6 +132,6 @@ body.reference-only #rl,body.reference-only .rtag{display:none!important}
 @media(max-width:800px){body.lab-M #m_ins{top:112px!important}#wlframe .viewport-help span:first-child{display:none}#wlframe .viewport-help{justify-content:flex-end}}
 
 /* Keep every workspace action on the same scrollable row (especially narrow touch screens). */
-#tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+#tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
 #tabs button:focus-visible,#v16right button:focus-visible,.vsection button:focus-visible{outline:2px solid #72dfff;outline-offset:-2px}
-@media(max-width:800px){#tabs{overscroll-behavior-inline:contain;scrollbar-width:thin;touch-action:pan-x}}
+@media(max-width:800px){#tabs{overscroll-behavior-inline:contain;scrollbar-width:thin;touch-action:pan-x}#rl{white-space:normal;max-width:54vw;text-align:center;font-size:10px;line-height:1.25}.rtag{font-size:10px}}
