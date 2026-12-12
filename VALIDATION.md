@@ -46,3 +46,9 @@ Executed the exact generated v19 wet-mask builder and live step function with re
 | shelf | 60 | 7.360% / 7.360% / 7.360% | 0.000% / 0.000% / 0.000% |
 
 Straight-case reflection below 3% and negligible higher-mode power, finite modal sums, width expansion higher-mode power above 1% at period 60, and no propagating higher-mode power at period 120 passed. Finite-domain echoes, evanescent fields near the junction, and temporal settling can still affect results. The live R/T display is unchanged; full live-grid refinement remains open. Reproduce: `node work/live-water-modal-test.cjs`.
+
+## v19.1 independent filled-guide numerical sweep
+
+- Nonmagnetic uniform nondispersive fill obeys Maxwell scaling: physical frequency is equivalent air frequency divided by √εr; time is multiplied by √εr; for the same electric field H is multiplied by √εr. The normalized power ratios are invariant. The private FDTD run freezes the geometry, clears finite inserts and irises, and uses the same validated port screening. The live air-port model remains unchanged.
+- Test: cosine taper, length 150 cells, ratio 1.525, εr=2.1, physical design frequency 7.8/√2.1 GHz and 61 physical samples over [7, 8.2]/√2.1 GHz. Physical input cutoff 4.414605439 GHz (discrete model). Two independent 8000-step sweeps: all 61 samples usable, maximum R power difference versus the equivalent air problem 9.5409791e-17. This confirms the scaling and frozen solver plumbing, not independent Maxwell mesh convergence or finite-conductivity validation.
+- Adaptive render resolution restores the original renderer pixel ratio when switching back to workspace-default mode, including after a lab switch.

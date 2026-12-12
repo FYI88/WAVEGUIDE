@@ -19,7 +19,8 @@
 ## Next safe increments (continue in order)
 - [x] Live-water fixed-grid CW propagating-mode/port diagnostic on four abrupt cases (see VALIDATION.md; exact live numerical update, rendering stubbed).
 - [ ] Full live water solver convergence: refine the actual live grid/time step with matched physical geometry and absorbing boundaries; validate modal diagnostics beyond zero-friction abrupt uniform ports.
-- [ ] Lossy wall FDTD boundary across a taper and numerical whole-guide uniform fill. Modal loss is implemented separately; do not substitute an unphysical damping trick.
+- [x] v19.1 whole-guide uniform lossless dielectric rectangular taper: independent numerical sweep mapped to the equivalent air problem, 61/61 usable samples in the PTFE-scaled benchmark; live air-port solver unchanged.
+- [ ] Lossy wall FDTD boundary across a taper. Modal loss is implemented separately; do not substitute an unphysical damping trick.
 - [ ] Desktop/mobile real WebGL inspection, visual polish, accessibility and performance measurement. Fix any regressions found before claiming visual completion.
 - [ ] Evaluate optional GPU acceleration only after validated CPU reference and equivalence tests; non-linear/dispersive water physics is a separately scoped scientific expansion.
 
