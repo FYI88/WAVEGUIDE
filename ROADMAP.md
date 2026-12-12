@@ -17,7 +17,8 @@
 - [x] v19 render diagnostics, adaptive rendering resolution and reduced camera motion (CPU physics unchanged).
 
 ## Next safe increments (continue in order)
-- [ ] Full live water solver convergence and 2D modal decomposition: the independent reference validates sensitivity, not all live scenarios.
+- [x] Live-water fixed-grid CW propagating-mode/port diagnostic on four abrupt cases (see VALIDATION.md; exact live numerical update, rendering stubbed).
+- [ ] Full live water solver convergence: refine the actual live grid/time step with matched physical geometry and absorbing boundaries; validate modal diagnostics beyond zero-friction abrupt uniform ports.
 - [ ] Lossy wall FDTD boundary across a taper and numerical whole-guide uniform fill. Modal loss is implemented separately; do not substitute an unphysical damping trick.
 - [ ] Desktop/mobile real WebGL inspection, visual polish, accessibility and performance measurement. Fix any regressions found before claiming visual completion.
 - [ ] Evaluate optional GPU acceleration only after validated CPU reference and equivalence tests; non-linear/dispersive water physics is a separately scoped scientific expansion.

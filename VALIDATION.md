@@ -33,3 +33,16 @@ The width case differs substantially from the ideal one-dimensional long-wave pr
 - Homogeneous lossless modal cutoff, propagation, group velocity derivative, and discrete-grid dispersion verification passed.
 - Render diagnostics and motion/quality control tested via DOM mock. Real browser/GPU verification remains unavailable.
 - Prior v18 CI run succeeded. v19 test suite includes an actual frozen numerical sweep.
+
+## Live-water CW modal audit (2026-12-12)
+
+Executed the exact generated v19 wet-mask builder and live step function with rendering arrays stubbed. Four zero-friction abrupt cases; 3600 warm-up steps followed by eight full source periods. The temporal harmonic is projected onto orthonormal transverse Neumann cosine modes; axial wavenumbers follow the discrete staggered-grid dispersion, with face averaging and half-step timing accounted for. Only propagating modes enter the power sums. R is local backward/forward power (not necessarily isolated junction reflection); downstream higher-mode fraction is forward higher-mode power divided by total forward power. These are fixed-grid checks, not full mesh convergence or GPU validation.
+
+| Case | Period | Input R at x=70/85/100 | Output higher-mode fraction at x=132/150/175 |
+|---|---:|---|---|
+| straight | 60 | 1.734% / 1.734% / 1.734% | 0.000% / 0.000% / 0.000% |
+| width | 60 | 1.757% / 1.764% / 1.760% | 56.923% / 56.957% / 56.908% |
+| width | 120 | 23.049% / 23.055% / 23.054% | 0.000% / 0.000% / 0.000% |
+| shelf | 60 | 7.360% / 7.360% / 7.360% | 0.000% / 0.000% / 0.000% |
+
+Straight-case reflection below 3% and negligible higher-mode power, finite modal sums, width expansion higher-mode power above 1% at period 60, and no propagating higher-mode power at period 120 passed. Finite-domain echoes, evanescent fields near the junction, and temporal settling can still affect results. The live R/T display is unchanged; full live-grid refinement remains open. Reproduce: `node work/live-water-modal-test.cjs`.

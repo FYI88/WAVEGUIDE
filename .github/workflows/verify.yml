@@ -30,3 +30,11 @@ jobs:
         run: V17_ONLY=1 node work/test.cjs
       - name: Docked narrow workspace
         run: MOBILE=1 INITIAL_LAYOUT=docked LAYOUT_ONLY=1 node work/test.cjs
+
+      - name: Live water modal and port checks
+        run: node work/live-water-modal-test.cjs
+      - name: v19 numerical reference checks
+        run: |
+          node work/fill-test.cjs
+          node work/water-validation-test.cjs
+          node work/test-em-numeric-v19.cjs
