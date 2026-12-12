@@ -18,12 +18,12 @@
 
 ## Next safe increments (continue in order)
 - [x] Live-water fixed-grid CW propagating-mode/port diagnostic on four abrupt cases (see VALIDATION.md; exact live numerical update, rendering stubbed).
-- [x] v20 live-water sensitivity: 14 controlled zero-friction CW abrupt/cosine runs, matched physical geometry, three upstream/downstream ports, independent time-step and spatial refinement.
-- [ ] Full live water convergence remains open: finite-domain echoes, additional grid levels, lossy modal decomposition and broader frequency/geometry coverage.
+- [x] v20 live-water sensitivity: 16 controlled zero-friction CW abrupt/cosine runs (14 default + two optional third-resolution runs), matched physical geometry, three upstream/downstream ports, independent time-step and spatial refinement.
+- [ ] Full live water convergence remains open: finite-domain echoes, broader spatial refinement, lossy modal decomposition and broader frequency/geometry coverage.
 - [x] v19.1 whole-guide uniform lossless dielectric rectangular taper: independent numerical sweep mapped to the equivalent air problem, 61/61 usable samples in the PTFE-scaled benchmark; live air-port solver unchanged.
 - [x] v20 reduced conductive taper modal experiment: sampled grid cross-sections, reciprocal modal cascade, independent distributed heat, PEC comparison and CSV; uniform/abrupt/passivity/section-grid tests pass.
 - [ ] True lossy-wall FDTD boundary across a taper remains open. Requires physically derived surface-impedance update and independent validation; no ad hoc field damping.
-- [ ] Desktop/mobile real WebGL inspection, visual polish, accessibility and performance measurement. Added genuine Chromium CI smoke with screenshots and renderer diagnostics; results pending. Horizontal toolbar now remains one scrollable row for narrow touch screens.
+- [ ] Desktop/mobile real WebGL inspection, visual polish, accessibility and performance measurement. Added genuine Chromium CI smoke with screenshots and renderer diagnostics; first runner setup failed before launching the app; pinned supported runner and retrying. Horizontal toolbar now remains one scrollable row for narrow touch screens.
 - [x] v20 isolated periodic flat-bottom CPU stencil and strict numerical parity comparator. Optional float-texture WebGL2 benchmark implemented; not a live solver.
 - [ ] Execute and verify actual WebGL2 readback parity, hardware performance and more representative wet-mask/bathymetry/friction stencils before considering a live GPU backend. Non-linear/dispersive water physics is a separately scoped scientific expansion.
 

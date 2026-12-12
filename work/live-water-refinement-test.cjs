@@ -1,5 +1,5 @@
 // Diagnostic: exact live CW water core, transformed only for refinement.
-// r = cells per original cell; time is unchanged. Source spans original source cell; sponge damping scaled by dt. Geometry preserved in original cell units.
+// r = cells per original cell; physical duration is unchanged. Source spans original source cell; sponge damping scaled by dt. Geometry preserved in original cell units.
 // Zero friction, abrupt and cosine transitions, uniform ports; fixed physical warmup and window. No convergence certificate.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 function waterModalAudit(html){
@@ -13,6 +13,7 @@ function waterModalAudit(html){
  {sc:"width",r:2,dt:.125},
  ...["width","shelf"].flatMap(sc=>[{sc,prof:"cos",r:1,dt:.5},{sc,prof:"cos",r:2,dt:.25}])
  ];
+ // Opt-in expensive third grid: WATER_REFINE_THIRD=only (2 runs), =1 (16 runs).
  const thirdCases=[{sc:"width",r:3,dt:1/6},{sc:"width",prof:"cos",r:3,dt:1/6}];
  const cases=process.env.WATER_REFINE_THIRD==="only"?thirdCases:process.env.WATER_REFINE_THIRD==="1"?standardCases.concat(thirdCases):standardCases;
  const rows=[];
