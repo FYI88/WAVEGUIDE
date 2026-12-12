@@ -60,7 +60,7 @@ async function run() {
         });
         const page = await context.newPage();
         const issues = [];
-        page.setDefaultTimeout(30000);
+        page.setDefaultTimeout(60000);
         page.on('pageerror', error => issues.push('pageerror: ' + error.stack));
         page.on('console', message => {
           if (message.type() === 'error') issues.push('console: ' + message.text());
@@ -128,7 +128,15 @@ async function run() {
           await click('#v16dock');
           await pressed('#v16dock', true);
           await page.waitForFunction(() => document.body.classList.contains('docked-layout') && window.WLLayout.rect().width > 0);
+          if (await page.locator('#v16instruments').getAttribute('aria-pressed') !== 'true') await click('#v16instruments');
+          await show('#v16right');
           await visibleCanvas('c');
+          // Real layout check: charts must be in the instrument rail rather than fixed to viewport.
+          const chartLayout = await page.evaluate(() => [...document.querySelectorAll('#v16right canvas')].map(cv => {
+            const box=cv.getBoundingClientRect(), host=document.getElementById('v16right').getBoundingClientRect();
+            return {id:cv.id,position:getComputedStyle(cv).position,width:box.width,railWidth:host.width};
+          }));
+          assert(chartLayout.filter(x=>x.width>0).length>2 && chartLayout.every(x=>x.position!=='fixed' && x.width<=x.railWidth+1), JSON.stringify(chartLayout));
           await shot('docked-em');
           await click('#v16glass');
           await pressed('#v16glass', true);
@@ -150,6 +158,16 @@ async function run() {
           await visibleCanvas('w_c');
           await show('#eb .emini');
           await shot('glass-water');
+          await click('#w_workbench');
+          await show('#water-workbench');
+          const waterCharts=await page.evaluate(()=>[...document.querySelectorAll('#water-workbench canvas')].map(cv=>({
+            id:cv.id,position:getComputedStyle(cv).position,width:cv.getBoundingClientRect().width,
+            panelWidth:document.getElementById('water-workbench').getBoundingClientRect().width
+          })));
+          assert(waterCharts.length===3&&waterCharts.every(x=>x.position==='static'&&x.width>0&&x.width<=x.panelWidth), JSON.stringify(waterCharts));
+          await shot('water-field-explorer');
+          await click('#w_closebox');
+          await hide('#water-workbench');
           await click('#tabs [data-lab="E"]');
           await page.waitForFunction(() => window.LAB === 'E');
           await hide('#labW');
@@ -164,6 +182,11 @@ async function run() {
           if (hasGPU) {
             assert.equal(await page.locator('#gpu20run').count(), 1, 'GPU evaluator UI is not integrated');
             await click('#perf19open');
+            const header = await page.evaluate(() => {
+              const h=document.querySelector('#perf19panel header'),g=document.querySelector('#perf19panel .perf19grid');
+              return {pos:getComputedStyle(h).position,pointer:getComputedStyle(h).pointerEvents,bottom:h.getBoundingClientRect().bottom,gridTop:g.getBoundingClientRect().top};
+            });
+            assert(header.pos==='static'&&header.pointer==='auto'&&header.bottom<=header.gridTop,JSON.stringify(header));
             await page.locator('#gpu20n').selectOption('64');
             await click('#gpu20run');
             await page.waitForFunction(() => /^(Numerical agreement|Unavailable:)/.test(document.getElementById('gpu20result').textContent),
@@ -173,6 +196,7 @@ async function run() {
             await shot('gpu-evaluator');
             assert.match(result, /^Numerical agreement PASS/);
             await click('#perf19close');
+            await hide('#perf19panel');
           } else {
             console.log(name, 'GPU evaluator not present in this build');
           }

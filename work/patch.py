@@ -124,14 +124,18 @@ if Path('work/comparison-patch.py').exists(): exec(Path('work/comparison-patch.p
 exec(Path('work/pulse-hud-patch.py').read_text())
 exec(Path('work/performance-patch.py').read_text())
 exec(Path('work/gpu-eval-patch.py').read_text())
+# Real Chromium inspection: only the scene canvases fill the viewport, never charts.
+# replace() enforces unique anchors; the second selector contains the same suffix.
+replace("#labW canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}","#labW #w_c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}")
+replace("canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}","canvas{display:block;max-width:100%;height:auto}#c,#w_c,#m_c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;max-width:none}")
 # Supplied logo: embed the small rendition for offline operation, retain original in assets/.
 logo='data:image/webp;base64,'+base64.b64encode(Path('assets/logo-mark.webp').read_bytes()).decode('ascii')
 replace('<div class="mark" aria-hidden="true">∿</div>', '<div class="mark"><img alt="WAVEG emblem" src="'+logo+'"></div>')
 replace('</head>', '<link rel="icon" href="'+logo+'" type="image/webp"><style>#v16brand .mark{overflow:hidden;background:radial-gradient(ellipse at center,#1a3340,#080d14 75%);border:1px solid #51758a;box-shadow:0 0 14px #50c9df29;padding:0}#v16brand .mark img{height:100%;width:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 4px #c2f2ff60)}</style></head>')
-s=s.replace('V16.2','V20').replace("v16.2 · bilan", "v20 · bilan")
+s=s.replace('V16.2','V20.1').replace("v16.2 · bilan", "v20.1 · bilan")
 # final footer
 replace('</body></html>','</body></html>') if '</body></html>' in s else None
 p=Path('index.html');p.write_text(s)
 Path('dist').mkdir(exist_ok=True)
-Path('dist/WAVEG-v20.html').write_text(s)
+Path('dist/WAVEG-v20.1.html').write_text(s)
 print(p, p.stat().st_size)
