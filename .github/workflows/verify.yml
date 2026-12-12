@@ -36,6 +36,7 @@ jobs:
           node work/live-water-modal-test.cjs
           node work/live-water-refinement-test.cjs
           node work/live-water-damped-test.cjs
+          node work/live-water-sponge-test.cjs
       - name: v19 numerical reference checks
         run: |
           node work/fill-test.cjs

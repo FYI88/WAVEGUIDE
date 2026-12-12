@@ -41,7 +41,7 @@ function providers(){for(const k of['E','W','M']){const p=sandbox['GF_'+k]();ass
  const W=sandbox.WL,d=W._dbg,v=W.v16;
  assert.equal(d.sims.length,5);
  if(process.env.V20_ONLY){
-  assert(W.taperLoss&&W.taperLossUI&&sandbox.WAVEGGPU);
+  assert(W.taperLoss&&W.taperLossUI&&sandbox.WAVEGGPU);assert.equal(q('w_sc').value,sandbox.WLW.P.sc);assert.equal(sandbox.WaterValidation.fromLive({...sandbox.WLW.P,prof:'lin'}).profile,'linear');
   W.preset('text');const before=JSON.stringify(d.physicsConfig());W.materials.setWall('copper');
   const cfg=W.taperLossUI.geometry();assert(!cfg.reason&&cfg.model.sigma===58e6&&cfg.model.gridSections.length>0);
   const r=W.taperLoss.solve(cfg.model),pec=W.taperLoss.solve({...cfg.model,sigma:Infinity});assert(r.valid&&pec.valid&&r.A>0&&pec.A===0&&Math.abs(r.res)<1e-12);

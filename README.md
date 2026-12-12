@@ -8,7 +8,7 @@
 
 Download [`index.html`](index.html) and open it in a current WebGL-capable desktop browser. No server, account, API or internet connection is required. The original Three.js r128 and GLTFLoader are embedded under MIT terms. Glass and Docked workspaces are interchangeable; fold the controls or minimize instruments to keep live R/T/A/storage metrics visible.
 
-## What's new in v17–v20.1
+## What's new in v17–v20.2
 
 - **Materials lab:** smooth-wall conductor estimates (PEC, silver, copper, aluminium, gold, brass, stainless, tungsten, bronze, titanium and custom conductivity), physical dielectric insert presets and adjustable permittivity, loss and length. Wall conductor selection changes appearance and analytical attenuation estimates; the live wall boundary remains ideal PEC. The dielectric insert is actually represented in the field solver.
 - **Reflection explorer:** incident, reflected, combined and standing-wave-envelope diagram driven by settled measured reflection magnitude. The phase is illustrative, not a measured complex S-parameter.
@@ -38,6 +38,7 @@ node work/test-em-numeric-v19.cjs
 node work/live-water-modal-test.cjs
 node work/live-water-refinement-test.cjs
 node work/live-water-damped-test.cjs
+node work/live-water-sponge-test.cjs
 node work/taper-loss-test.cjs
 node work/gpu-eval-test.cjs
 V20_ONLY=1 node work/test.cjs

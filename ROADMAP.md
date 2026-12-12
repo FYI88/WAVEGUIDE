@@ -20,7 +20,8 @@
 - [x] Live-water fixed-grid CW propagating-mode/port diagnostic on four abrupt cases (see VALIDATION.md; exact live numerical update, rendering stubbed).
 - [x] v20 live-water sensitivity: 16 controlled zero-friction CW abrupt/cosine runs (14 default + two optional third-resolution runs), matched physical geometry, three upstream/downstream ports, independent time-step and spatial refinement.
 - [x] Damped live-water complex directional amplitude verification (seven straight/width/shelf cases, friction 0/.002/.01; discrete dispersion and admittance, no lossy directional power partition).
-- [ ] Full live water convergence remains open: finite-domain echoes, broader spatial refinement and frequency/geometry coverage; lossy directional power partition requires treatment of interference.
+- [x] Eight controlled live-water downstream-sponge tests, comparing original 32-cell and 96-cell absorbing leads at periods 60/120; straight return substantially reduced but width scattering metric changes in both directions.
+- [ ] Full live water convergence remains open: boundary-dependent scattering, broader spatial refinement and frequency/geometry coverage; lossy directional power partition requires treatment of interference. No production absorber change without independent accuracy/performance checks.
 - [x] v19.1 whole-guide uniform lossless dielectric rectangular taper: independent numerical sweep mapped to the equivalent air problem, 61/61 usable samples in the PTFE-scaled benchmark; live air-port solver unchanged.
 - [x] v20 reduced conductive taper modal experiment: sampled grid cross-sections, reciprocal modal cascade, independent distributed heat, PEC comparison and CSV; uniform/abrupt/passivity/section-grid tests pass.
 - [ ] True lossy-wall FDTD boundary across a taper remains open. Requires physically derived surface-impedance update and independent validation; no ad hoc field damping.

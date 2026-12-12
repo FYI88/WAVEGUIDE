@@ -5,7 +5,7 @@ def water_patch(s):
         nonlocal s
         assert a in s,a
         s=s.replace(a,b,1)
-    replace('<option value="width">Narrow → wide channel</option>', '<option value="straight">Uniform channel reference</option><option value="width">Narrow → wide channel</option>')
+    replace('<option value="width">Narrow → wide channel</option>', '<option value="straight">Uniform channel reference</option><option value="width" selected>Narrow → wide channel</option>')
     replace('Wave height <b id="w_vG">','Visual height <b id="w_vG">')
     replace('<div id="w_info"></div><div id="w_met"></div>', '''<div id="w_info"></div><div id="w_met"></div><button id="w_workbench" aria-expanded="false">Field explorer &amp; experiment controls</button>''')
     replace("sc:'width',prof:'cos',L:80,T:60,cw:true,gain:1,speed:3,play:true,env:true", "sc:'width',prof:'cos',L:80,T:60,cw:true,gain:1,speed:3,play:true,env:true,w1:36,w2:72,depth:.3,amp:.08,friction:.002,foam:true")

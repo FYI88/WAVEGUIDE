@@ -155,6 +155,7 @@ async function run() {
           await click('#tabs [data-lab="W"]');
           await page.waitForFunction(() => window.LAB === 'W');
           await hide('#labE');
+          assert(await page.evaluate(()=>document.getElementById('w_sc').value===window.WLW.P.sc),'Water scenario selector must reflect the live geometry');
           await visibleCanvas('w_c');
           await show('#eb .emini');
           await shot('glass-water');
