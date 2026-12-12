@@ -7,3 +7,4 @@ dist/WAVEG-v*.html
 
 browser-artifacts/
 dist/*.log
+.vercel
