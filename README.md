@@ -4,9 +4,17 @@
 
 **Interactive electromagnetic waveguide and water-wave laboratory.** Explore reflection, interference, impedance matching, and energy transport with separate reduced numerical models. Designed for offline use and scientific demonstrations.
 
-## Run
+## Run WaveG Studio
 
-Download [`index.html`](index.html) and open it in a current WebGL-capable desktop browser. No server, account, API or internet connection is required. The original Three.js r128 and GLTFLoader are embedded under MIT terms. Glass and Docked workspaces are interchangeable; fold the controls or minimize instruments to keep live R/T/A/storage metrics visible.
+Open [waveg.vercel.app](https://waveg.vercel.app) or download [WaveG-v23-Studio.html](dist/WaveG-v23-Studio.html) and open it in a WebGL-capable browser. The release includes Three.js r128 and GLTFLoader under the MIT license. It runs offline. The root `index.html` remains the legacy reproducible build. The deployment workflow publishes the newest standalone file in `dist/`.
+
+- Drag to orbit, pinch to zoom and tap the percentage to return to the starting view.
+- Open **Controls** for parameters or **Inspect** for instruments. Use **Focus** to hide the workspace. **Guide** leads through the three labs and restores your view on exit.
+- Tap the frame rate and select **Measure for 10 seconds** to test your device. EM reports rendered frames and fresh field updates separately. Both depend on the device and the selected experiment.
+
+The EM worker uses the same 440 × 96 grid and fixed time step as v22.4. It adjusts the number of steps in a batch to keep input responsive. Under load, simulation time can advance more slowly. The renderer keeps native pixel density and WebGL antialiasing. Comparison mode and browsers without Worker support use the serial path.
+
+Run `node work/verify-studio.cjs` with Node 22 or newer to compare the packaged worker with the v22.4 serial solver, including a pulse, a dielectric slab, an iris and a circular guide.
 
 ## What's new in v17–v20.3
 
