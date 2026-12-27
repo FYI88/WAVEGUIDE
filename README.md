@@ -6,7 +6,7 @@
 
 ## Run WaveG Studio
 
-Open [waveg.vercel.app](https://waveg.vercel.app) or download [WaveG-v23.3-Studio.html](dist/WaveG-v23.3-Studio.html) and open it in a WebGL-capable browser. The release includes Three.js r128 and GLTFLoader under the MIT license. It runs offline. The root `index.html` remains the legacy reproducible build. The deployment workflow publishes the newest standalone file in `dist/`.
+Open [waveg.vercel.app](https://waveg.vercel.app) or download [WaveG-v23.4-Studio.html](dist/WaveG-v23.4-Studio.html) and open it in a WebGL-capable browser. The release includes Three.js r128 and GLTFLoader under the MIT license. It runs offline. The root `index.html` remains the legacy reproducible build. The deployment workflow publishes the newest standalone file in `dist/`.
 
 - Phones start in Studio and laptops in Dashboard. Tap the energy ring in EM or Water for details, or the graph icon for Charts & history.
 - Use the layout button next to Guide to switch between Studio and Dashboard. The browser remembers your choice.
