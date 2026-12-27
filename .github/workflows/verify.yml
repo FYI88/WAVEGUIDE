@@ -17,6 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify current standalone Studio solver
+        run: |
+          node work/verify-studio.cjs
+          node work/verify-mobile-playback.cjs
+          python3 work/mobile-playback-patch.py
+          git diff --exit-code -- dist/WaveG-v23.5-Studio.html
       - name: Regenerate offline app and check deterministic build
         run: |
           python3 work/patch.py

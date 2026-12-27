@@ -9,84 +9,70 @@
 
 <p align="center">
   <a href="https://waveg.vercel.app"><img alt="Launch WaveG" src="https://img.shields.io/badge/Live%20demo-WaveG-e6b968?style=flat-square"></a>
-  <a href="dist/WaveG-v23.4-Studio.html"><img alt="Version 23.4" src="https://img.shields.io/badge/version-23.4-171613?style=flat-square"></a>
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black">
+  <a href="dist/WaveG-v23.5-Studio.html"><img alt="Version 23.5" src="https://img.shields.io/badge/version-23.5-171613?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-475569?style=flat-square"></a>
   <img alt="Three.js r128" src="https://img.shields.io/badge/Three.js-r128-171613?style=flat-square&amp;logo=threedotjs">
-  <img alt="FDTD 440 × 96" src="https://img.shields.io/badge/FDTD-440%20x%2096-475569?style=flat-square">
+  <a href="work/verify-studio.cjs"><img alt="54 numerical checkpoints" src="https://img.shields.io/badge/solver-54%20checkpoints-2f7666?style=flat-square"></a>
   <img alt="Offline standalone HTML" src="https://img.shields.io/badge/Offline-standalone%20HTML-2f7666?style=flat-square">
 </p>
 
 <p align="center">
-  <a href="https://waveg.vercel.app"><img src="assets/waveg-studio.jpg" width="680" alt="WaveG Studio showing an analytical TE10 waveguide mode at 9 GHz"></a>
+  <a href="https://waveg.vercel.app"><img src="assets/waveg-studio.jpg" width="620" alt="WaveG Studio showing an analytical TE10 waveguide mode at 9 GHz"></a>
 </p>
-<p align="center"><sub>WaveG Studio v23.4 · TE₁₀ mode at 9 GHz · captured from the live app in Canvas fallback view.</sub></p>
+<p align="center"><sub>Desktop Studio v23.4 · TE₁₀ mode at 9 GHz · actual app capture (Canvas fallback).</sub></p>
 
-WaveG is an interactive electromagnetic waveguide and water-wave laboratory. Explore reflection, interference, impedance matching and energy transport through separate reduced numerical models. Designed for offline use and scientific demonstrations.
+## What is WaveG?
 
-| Lab | Explore |
+WaveG is a small interactive virtual laboratory for studying wave propagation, reflection and transmission. It runs in a browser with no server or installation.
+
+| Laboratory | What you can explore |
 | --- | --- |
-| **EM** | FDTD waveguide transitions, reflected/transmitted power, impedance matching and materials |
-| **Water** | Shallow-water propagation, width and depth transitions, damping and pulse energy |
-| **Modes** | Analytical guided modes, cutoff and dispersion |
+| EM | Electromagnetic waves in a guide, tapers, reflected and transmitted power |
+| Water | Shallow-water waves, depth and width changes, damping |
+| Modes | Guided electromagnetic modes, cutoff frequency and dispersion |
 
-## Run WaveG Studio
+## Get started
 
-Open [waveg.vercel.app](https://waveg.vercel.app) or download [WaveG-v23.4-Studio.html](dist/WaveG-v23.4-Studio.html) and open it in a WebGL-capable browser. The release includes Three.js r128 and GLTFLoader under the MIT license. It runs offline. The root `index.html` remains the legacy reproducible build. The deployment workflow publishes the newest standalone file in `dist/`.
+1. **Online:** [Open WaveG](https://waveg.vercel.app).
+2. **Offline:** download [WaveG-v23.5-Studio.html](dist/WaveG-v23.5-Studio.html) and open it in a modern browser. The submission ZIP also includes a direct launcher named `WaveG.html`.
+3. Pick a lab, open **Controls** to change the experiment and press **Play/Pause** to observe the field.
 
-- Phones start in Studio and laptops in Dashboard. Tap the energy ring in EM or Water for details, or the graph icon for Charts & history.
-- Use the layout button next to Guide to switch between Studio and Dashboard. The browser remembers your choice.
-- Drag to orbit, pinch to zoom and tap the percentage to return to the starting view.
-- Open **Controls** for parameters or **Inspect** for instruments. Use **Focus** to hide the workspace. **Guide** leads through the three labs and restores your view on exit.
-- Tap the frame rate and select **Measure for 10 seconds** to test your device. EM reports rendered frames and fresh field updates separately. Both depend on the device and the selected experiment.
+Drag to orbit, zoom with the mouse wheel or pinch and use **Inspect** for measurements. The reflection/transmission ring opens the energy breakdown, and the graph icon opens the history charts. **Guide** walks you through the labs. Phones start in Studio; laptops start in Dashboard. Switch layouts using the button next to Guide.
 
-The EM worker uses the same 440 × 96 grid and fixed time step as v22.4. It adjusts the number of steps in a batch to keep input responsive. Under load, simulation time can advance more slowly. The renderer keeps native pixel density and WebGL antialiasing. Comparison mode and browsers without Worker support use the serial path.
+## Mobile playback
 
-Run `node work/verify-studio.cjs` with Node 22 or newer to compare the packaged worker with the v22.4 serial solver, including a pulse, a dielectric slab, an iris and a circular guide.
+Phones start with **Smooth CW preview** for supported rectangular TE₁₀ continuous-wave experiments. The GPU animates an analytical forward-wave illustration immediately, then fits a harmonic playback to numerical snapshots. The exact 440 × 96 FDTD solver continues independently in a worker. The preview is labeled visual only; reflection/transmission values and charts still use the numerical solution. Pulse, below-cutoff, circular, dielectric, iris and inspection modes use exact snapshots. Disable the preview in **More** at any time.
 
-## Simulation and analysis features (v17–v20.3)
+The FPS badge counts changing visual frames rather than animation callbacks. **More → Performance** separates completed draw submissions, changing visual frames and fresh numerical states displayed. These are software measurements, not physical screen presentation measurements. The native screen pixel ratio, antialiasing and numerical grid remain unchanged.
 
-- **Materials lab:** smooth-wall conductor estimates (PEC, silver, copper, aluminium, gold, brass, stainless, tungsten, bronze, titanium and custom conductivity), physical dielectric insert presets and adjustable permittivity, loss and length. Wall conductor selection changes appearance and analytical attenuation estimates; the live wall boundary remains ideal PEC. The dielectric insert is actually represented in the field solver.
-- **Reflection explorer:** incident, reflected, combined and standing-wave-envelope diagram driven by settled measured reflection magnitude. The phase is illustrative, not a measured complex S-parameter.
-- **Water workbench:** straight reference, width/depth/friction/amplitude experiment controls, optional cosmetic 3D flume, selectable field layers, slices, probes, time histories, single step and snapshot. Analytic long-wave abrupt prediction is distinct from numerical flux data.
-- **Linked EM ↔ Water comparison:** independent models on a common source-cycle clock, shared profile/dimensionless taper matching for supported cases, normalized plots and independent R/T/A/S.
-- **Broadband optimizer:** rank length/profile combinations over a frequency band, compare candidate curves, export CSV, and apply supported designs for independent numerical validation. Three experimental profiles remain analytical only.
-- **Numerical candidate validation:** private frozen FDTD sweeps compare selected broadband designs against analytical curves and exclude unreliable samples.
-- **Water validation and pulse budgets:** independent 1D/2D CW references sweep periods, widths, port distance, grid and time step; the live solver measures integrated pulse budgets with arrival and quiet-tail validity.
-- **Uniform-guide experiments:** independent dielectric-fill TE₁₀ dispersion, full lossless dielectric-filled rectangular taper FDTD sweeps via exact uniform-medium scaling, and finite-conductivity modal propagation with R/T/A and conserved wall loss. The conductive taper panel independently accumulates wall heat section by section and shows a matching PEC reference, while retaining ideal PEC walls in the live solver.
-- **Render diagnostics:** measured draw intervals, context type, buffer dimensions, adaptive pixel density and reduced camera motion. Solver grids remain unchanged. An opt-in WebGL2 float-texture periodic shallow-water stencil compares readback with the CPU reference; it is an isolated feasibility experiment, not a live GPU backend.
-- **Branding:** concentric geometric wave emblem, with the brass mark used by the current application and repository.
+<p align="center"><img src="assets/waveg-mobile.jpg" width="240" alt="WaveG phone layout showing an animated field preview"></p>
 
-## Reproduce the legacy standalone build
+## Source code
 
-From the repository root (Python 3 and Node.js):
+| Path | Purpose |
+| --- | --- |
+| `dist/WaveG-v23.5-Studio.html` | Current app (HTML, CSS, JavaScript, embedded solver and renderer) |
+| `dist/WaveG-v22.4-Native-Quality.html` | Reference solver for numerical regression |
+| `work/mobile-playback-patch.py`, `work/mobile-cw-preview.js` | Reproducible v23.5 playback and scheduling changes |
+| `source/`, `work/`, `vendor/` | Original source, legacy build patches, tests and bundled libraries |
+| `index.html` | Earlier reproducible build, retained for legacy tests |
+| `assets/` | Logo and screenshot |
+
+The current standalone release is the entry point for development and demonstrations. The legacy build scripts reproduce the earlier root HTML.
+
+## Verify the solver
+
+With Node.js 22 or newer, run:
 
 ```sh
-python3 work/patch.py
-python3 work/extract-scripts.py
-npm install --prefix work
-FAST=1 node work/test.cjs
-V17_ONLY=1 node work/test.cjs
-V19_ONLY=1 node work/test.cjs
-node work/fill-test.cjs
-node work/water-validation-test.cjs
-node work/test-em-numeric-v19.cjs
-node work/live-water-modal-test.cjs
-node work/live-water-refinement-test.cjs
-node work/live-water-damped-test.cjs
-node work/live-water-sponge-test.cjs
-node work/taper-loss-test.cjs
-node work/gpu-eval-test.cjs
-V20_ONLY=1 node work/test.cjs
+node work/verify-studio.cjs
+node work/verify-mobile-playback.cjs
 ```
 
-The v20.3 release passed the [numerical workflow](https://github.com/FYI88/WAVEGUIDE/actions/runs/48968160439) and [real desktop/touch-mobile Chromium software-WebGL smoke](https://github.com/FYI88/WAVEGUIDE/actions/runs/48968160429) on the same code commit. All 12 screenshots were reviewed. The browser workflow retains screenshots and context diagnostics as artifacts. See [VALIDATION.md](VALIDATION.md) for exact evidence and limitations. Locally run `node work/browser-test.cjs` with Playwright and Chromium installed.
+54 checkpoints compare the current worker against the serial reference, including six waveguide configurations and 36,590,400 field bytes. The result verifies regression equivalence for these cases. It does not establish full 3D physical accuracy.
 
-Omit `FAST=1` for the longer legacy sweep regression. `LAYOUT_ONLY=1`, `MOBILE=1` and `INITIAL_LAYOUT=docked` isolate layout tests. The source is structured as the original base HTML plus reproducible patches and pinned renderer code; generated `index.html` is the legacy distributable. The current Studio release is the separately packaged HTML in `dist/`; use the Studio verification command above for that release.
+WaveG uses reduced numerical models (EM FDTD, linear shallow-water and analytical modes) and a 3D visualization. Hardware-dependent performance varies. See [technical documentation](TECHNICAL.md), [validation record](VALIDATION.md) and [roadmap](ROADMAP.md) for assumptions, evidence and further tests.
 
-## Model limitations
+## License
 
-- EM is a reduced rectangular TE₁₀ / circular TM₀₁ model, not general full 3D Maxwell FDTD. Smooth nonmagnetic conductor attenuation is a separate uniform-guide or reduced sampled-taper modal approximation; live reflections and transmission do not include finite wall conductivity. Taper loss uses real PEC modal impedance and phase, distributed weak-loss attenuation, ideal reciprocal junctions, and omits junction heating, reactive surface-impedance phase correction and higher-mode scattering. Live dielectrics are finite axial inserts. Independent uniform lossless dielectric dispersion, filled-taper numerical sweeps, and finite-conductivity modal experiments are explicitly separate from the visible live PEC air-port transition solver. Filled-taper power ratios are computed via the exact nondispersive frequency/time transformation; no lossy dielectric or dielectric interface is modeled in that experiment.
-- Water uses a linear normalized shallow-water model, fixed shoreline and bathymetry. No turbulence, wetting/drying, physical breaking or deep-water dispersion. Foam and lab apparatus are cosmetic. Water pulsed readings use an integrated control-volume budget, not isolated first-pass scattering; results are withheld on significant downstream returns, missing arrival or poor closure.
-- Measurement estimates carry settling and closure qualifiers. No forced 100% normalization. The DOM/Canvas regression suite uses CPU physics and Three.js geometries, with a mocked WebGL renderer; the independent Chromium workflow evaluates genuine WebGL software rendering, UI smoke and the experimental stencil. Desktop and emulated touch-mobile screenshots were reviewed; physical-device testing, accessibility audit and hardware acceleration/performance remain open.
-
-See [development roadmap](ROADMAP.md) and [previous handoff](dist/HANDOFF-v16.md) for historical context.
+[MIT](LICENSE). Three.js r128 and GLTFLoader are included with their upstream MIT notices.
