@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const { Worker } = require('node:worker_threads');
 const release = name => fs.readFileSync(path.join(__dirname, '..', 'dist', name), 'utf8');
 const old = release('WaveG-v22.4-Native-Quality.html');
-const studio = release('WaveG-v23-Studio.html');
+const studio = release('WaveG-v23.1-Studio.html');
 const code = JSON.parse(studio.match(/^const workerSource=(.+);$/m)[1]);
 function part(a, b) {
   const start = old.indexOf(a);
