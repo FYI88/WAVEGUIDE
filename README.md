@@ -1,8 +1,33 @@
-# WAVEG
+<p align="center">
+  <a href="https://waveg.vercel.app"><img src="assets/logo.webp" alt="WaveG" width="116"></a>
+</p>
 
-<p align="center"><img src="assets/logo.webp" width="160" alt="WAVEG emblem"></p>
+<h1 align="center">WaveG</h1>
 
-**Interactive electromagnetic waveguide and water-wave laboratory.** Explore reflection, interference, impedance matching, and energy transport with separate reduced numerical models. Designed for offline use and scientific demonstrations.
+<p align="center">Interactive waveguide &amp; wave propagation laboratory</p>
+<p align="center"><strong>ENSA Tanger · GSR1 · 2026</strong><br>Réalisé par <strong>CHETAINE YOUNES</strong></p>
+
+<p align="center">
+  <a href="https://waveg.vercel.app"><img alt="Launch WaveG" src="https://img.shields.io/badge/Live%20demo-WaveG-e6b968?style=flat-square"></a>
+  <a href="dist/WaveG-v23.4-Studio.html"><img alt="Version 23.4" src="https://img.shields.io/badge/version-23.4-171613?style=flat-square"></a>
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black">
+  <img alt="Three.js r128" src="https://img.shields.io/badge/Three.js-r128-171613?style=flat-square&amp;logo=threedotjs">
+  <img alt="FDTD 440 × 96" src="https://img.shields.io/badge/FDTD-440%20x%2096-475569?style=flat-square">
+  <img alt="Offline standalone HTML" src="https://img.shields.io/badge/Offline-standalone%20HTML-2f7666?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://waveg.vercel.app"><img src="assets/waveg-studio.jpg" width="680" alt="WaveG Studio showing an analytical TE10 waveguide mode at 9 GHz"></a>
+</p>
+<p align="center"><sub>WaveG Studio v23.4 · TE₁₀ mode at 9 GHz · captured from the live app in Canvas fallback view.</sub></p>
+
+WaveG is an interactive electromagnetic waveguide and water-wave laboratory. Explore reflection, interference, impedance matching and energy transport through separate reduced numerical models. Designed for offline use and scientific demonstrations.
+
+| Lab | Explore |
+| --- | --- |
+| **EM** | FDTD waveguide transitions, reflected/transmitted power, impedance matching and materials |
+| **Water** | Shallow-water propagation, width and depth transitions, damping and pulse energy |
+| **Modes** | Analytical guided modes, cutoff and dispersion |
 
 ## Run WaveG Studio
 
@@ -18,7 +43,7 @@ The EM worker uses the same 440 × 96 grid and fixed time step as v22.4. It adju
 
 Run `node work/verify-studio.cjs` with Node 22 or newer to compare the packaged worker with the v22.4 serial solver, including a pulse, a dielectric slab, an iris and a circular guide.
 
-## What's new in v17–v20.3
+## Simulation and analysis features (v17–v20.3)
 
 - **Materials lab:** smooth-wall conductor estimates (PEC, silver, copper, aluminium, gold, brass, stainless, tungsten, bronze, titanium and custom conductivity), physical dielectric insert presets and adjustable permittivity, loss and length. Wall conductor selection changes appearance and analytical attenuation estimates; the live wall boundary remains ideal PEC. The dielectric insert is actually represented in the field solver.
 - **Reflection explorer:** incident, reflected, combined and standing-wave-envelope diagram driven by settled measured reflection magnitude. The phase is illustrative, not a measured complex S-parameter.
@@ -29,9 +54,9 @@ Run `node work/verify-studio.cjs` with Node 22 or newer to compare the packaged 
 - **Water validation and pulse budgets:** independent 1D/2D CW references sweep periods, widths, port distance, grid and time step; the live solver measures integrated pulse budgets with arrival and quiet-tail validity.
 - **Uniform-guide experiments:** independent dielectric-fill TE₁₀ dispersion, full lossless dielectric-filled rectangular taper FDTD sweeps via exact uniform-medium scaling, and finite-conductivity modal propagation with R/T/A and conserved wall loss. The conductive taper panel independently accumulates wall heat section by section and shows a matching PEC reference, while retaining ideal PEC walls in the live solver.
 - **Render diagnostics:** measured draw intervals, context type, buffer dimensions, adaptive pixel density and reduced camera motion. Solver grids remain unchanged. An opt-in WebGL2 float-texture periodic shallow-water stencil compares readback with the CPU reference; it is an isolated feasibility experiment, not a live GPU backend.
-- **Branding:** supplied monochrome emblem, embedded in the offline document and retained as an original asset.
+- **Branding:** concentric geometric wave emblem, with the brass mark used by the current application and repository.
 
-## Reproduce the standalone build
+## Reproduce the legacy standalone build
 
 From the repository root (Python 3 and Node.js):
 
@@ -56,7 +81,7 @@ V20_ONLY=1 node work/test.cjs
 
 The v20.3 release passed the [numerical workflow](https://github.com/FYI88/WAVEGUIDE/actions/runs/48968160439) and [real desktop/touch-mobile Chromium software-WebGL smoke](https://github.com/FYI88/WAVEGUIDE/actions/runs/48968160429) on the same code commit. All 12 screenshots were reviewed. The browser workflow retains screenshots and context diagnostics as artifacts. See [VALIDATION.md](VALIDATION.md) for exact evidence and limitations. Locally run `node work/browser-test.cjs` with Playwright and Chromium installed.
 
-Omit `FAST=1` for the longer legacy sweep regression. `LAYOUT_ONLY=1`, `MOBILE=1` and `INITIAL_LAYOUT=docked` isolate layout tests. The source is structured as the original base HTML plus reproducible patches and pinned renderer code; generated `index.html` is the distributable. Keep edits in the source modules, not only the generated HTML.
+Omit `FAST=1` for the longer legacy sweep regression. `LAYOUT_ONLY=1`, `MOBILE=1` and `INITIAL_LAYOUT=docked` isolate layout tests. The source is structured as the original base HTML plus reproducible patches and pinned renderer code; generated `index.html` is the legacy distributable. The current Studio release is the separately packaged HTML in `dist/`; use the Studio verification command above for that release.
 
 ## Model limitations
 
