@@ -1,0 +1,31 @@
+name: Publish WaveG submission
+on:
+  push:
+    branches: [release/v23.5-submission]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build and verify submission archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=83aed1f6725219fe1cb7dc28d5f2f7312da3b75c
+          root=WaveG-Chetaine-Younes
+          mkdir -p "$root"
+          git archive "$base" | tar -x -C "$root"
+          cp .submission/Rapport-WaveG.pdf .submission/Rapport-WaveG.tex .submission/REVIEW.md "$root/"
+          cp "$root/dist/WaveG-v23.5-Studio.html" "$root/WaveG.html"
+          (cd "$root" && sha256sum --check ../.submission/SHA256SUMS)
+          zip -q -r "$root.zip" "$root"
+          unzip -t "$root.zip"
+      - name: Publish release with submission file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v23.5 WaveG-Chetaine-Younes.zip --target 83aed1f6725219fe1cb7dc28d5f2f7312da3b75c --title "WaveG v23.5 — Submission package" --notes "Complete ENSA GSR1 project submission: source, standalone offline application, README, two-page French report and LaTeX source. All archive files verified against the reviewed submission. Live demo: https://waveg.vercel.app/"

@@ -1,0 +1,11 @@
+# WaveG 23.5 review
+- GitHub release commit: 83aed1f6725219fe1cb7dc28d5f2f7312da3b75c
+- Production: https://waveg.vercel.app/
+- SHA-256 of both the deployed HTML and WaveG.html: 863b8b7bdb01d4aa867f9db3424651bb001b1ea56114ef7535cac1f4b647370c
+- 54 solver checkpoints, 36,590,400 compared field bytes, 6 configurations: passed.
+- CW phasor reconstruction and exact worker-source equivalence: passed.
+- Legacy root CPU/DOM test: passed.
+- Browser smoke: native WebGL 2 at 360 × 780 DPR 3 and 1280 × 760 DPR 1. Mobile Controls, Focus, Charts, Play/Pause, pulse fallback, exact toggle: passed; no JS errors. Water and Modes lazy context activation checked on the preliminary v23.5 build.
+- Performance observation: preliminary mobile software-GPU test showed the solver making far more progress independently than v23.4, but rendering still around 1–2 changed frames/s. This is not a physical phone measurement or a 30 FPS guarantee. Hydration staging has been improved structurally but time-to-interactive improvement has not been established on physical hardware.
+- GitHub automatic Vercel deployment failed; direct deployment succeeded and live HTML was verified byte for byte.
+- Open WaveG.html directly; to reproduce the tested build, run python3 work/mobile-playback-patch.py from this folder.

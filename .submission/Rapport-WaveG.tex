@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[provide=*,french]{babel}
+\usepackage{graphicx,xcolor,geometry,tabularx,array,hyperref,tikz}
+\geometry{top=17mm,bottom=17mm,left=18mm,right=18mm}
+\definecolor{yellowmark}{HTML}{F3D35F}
+\definecolor{muted}{HTML}{535353}
+\hypersetup{colorlinks=true,urlcolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\head}[1]{\par\vspace{3mm}\noindent\colorbox{yellowmark}{\strut\textbf{#1}}\par\vspace{1mm}}
+\newcommand{\footline}[1]{\vfill\hrule\vspace{2mm}{\small\color{muted}WaveG Studio v23.5 \hfill CHETAINE YOUNES \quad #1 / 2}\par}
+\begin{document}
+{\small\textbf{ENSA TANGER} \hfill GSR1 \quad | \quad 2026--2027}\par
+\vspace{5mm}\hrule height 1pt\vspace{3mm}
+{\Huge\bfseries WaveG}\par
+{\Large Laboratoire virtuel de propagation des ondes}\par
+{\color{muted}\small Rapport de projet \quad | \quad Réalisé par CHETAINE YOUNES}
+\head{01 \quad Objectif}
+WaveG est une application web pédagogique destinée à visualiser la propagation des ondes, la réflexion et la transmission dans des guides. Elle permet d'explorer les conséquences d'une variation de fréquence, de géométrie ou de matériau, sans installation de logiciel spécialisé.
+\head{02 \quad Trois laboratoires}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{24mm}X@{}}
+EM & Propagation électromagnétique par différences finies temporelles (FDTD) et visualisation du champ dans un guide.\\[3pt]
+Eau & Modèle linéaire d'ondes en eau peu profonde, avec variations de largeur, de profondeur et d'amortissement.\\[3pt]
+Modes & Modes guidés et fréquences de coupure, avec calculs analytiques de dispersion.
+\end{tabularx}
+\vspace{2mm}
+\begin{minipage}[t]{.59\linewidth}
+\head{03 \quad Interface}
+Le modèle 3D occupe l'espace principal. Les paramètres et les instruments s'ouvrent à la demande, tandis que les indicateurs de réflexion et de transmission restent accessibles.
+\par
+La version Studio est privilégiée sur téléphone; le tableau de bord reste le choix initial sur ordinateur. Le changement de présentation est disponible dans l'interface.
+\par\vspace{4mm}
+\textbf{Utilisation}\par Choisir un laboratoire, ajuster les paramètres et observer le champ. Les graphiques et les instruments complètent la scène pour analyser les résultats.\par
+\par\vspace{4mm}
+\textbf{Accès}\par
+\href{https://waveg.vercel.app}{waveg.vercel.app}\par
+\href{https://github.com/FYI88/WAVEGUIDE}{github.com/FYI88/WAVEGUIDE}\par
+\texttt{WaveG.html} dans l'archive pour l'accès hors ligne.
+\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}
+\vspace{3mm}
+\centering\includegraphics[height=113mm]{assets/waveg-mobile.jpg}\par
+{\scriptsize\color{muted}Capture réelle de Studio sur un écran émulé 360 $\times$ 780, DPR 3. Aperçu analytique identifié.}
+\end{minipage}
+\footline{1}
+\newpage
+{\small\textbf{WAVEG} \hfill NOTE TECHNIQUE}\par
+\vspace{3mm}\hrule height 1pt\vspace{3mm}
+{\LARGE\bfseries Calcul numérique et affichage}\par
+\head{04 \quad Architecture mobile}
+La version 23.5 découple le calcul et la cadence d'affichage. Les valeurs physiques, le pas numérique et la grille FDTD de 440 $\times$ 96 cellules ne sont pas modifiés. L'animation du mode continu TE$_{10}$ peut utiliser un aperçu visuel, puis une reconstruction harmonique à partir de deux instantanés numériques suffisamment séparés en phase.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.style={font=\small}, box/.style={draw=black,rounded corners=1mm,align=center,minimum height=13mm,minimum width=43mm},>=stealth]
+\node[box,fill=yellowmark] (p) at (0,0) {Paramètres\\de l'expérience};
+\node[box] (s) at (54,0) {Solveur FDTD\\Web Worker};
+\node[box] (m) at (108,0) {Mesures R/T\\et graphiques};
+\node[box] (v) at (54,-23) {Aperçu / phase\\GPU};
+\node[box] (r) at (108,-23) {Scène 3D\\résolution native};
+\draw[->,thick] (p)--(s);\draw[->,thick] (s)--(m);
+\draw[->,thick] (p.south) |- (v.west);\draw[->,thick] (s)--(v);
+\draw[->,thick] (v)--(r);
+\end{tikzpicture}
+\end{center}
+\small L'aperçu est une représentation visuelle distincte du calcul. Les impulsions, modes circulaires, obstacles, cas sous coupure et inspections restent en affichage numérique exact.\normalsize
+\head{05 \quad Vérification et limites}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{42mm}X@{}}
+Régression numérique & 54 points réussis sur 6 configurations; 36\,590\,400 octets de champs identiques à la référence.\\[4pt]
+Code physique & Source du worker identique à celle de la v23.4; reconstruction en quadrature testée séparément.\\[4pt]
+Écran haute densité & Canvas WebGL 2 de 1080 $\times$ 2340 pixels dans un navigateur émulé 360 $\times$ 780, DPR 3. Pas de réduction de résolution.\\[4pt]
+Performances & Dans un essai logiciel, le solveur progresse nettement plus vite que dans la version précédente; le rendu reste à environ 1--2 images visuelles/s. La fluidité de 30 images/s sur téléphone réel n'est pas validée.\\[4pt]
+Cadence & Les images visuelles, les soumissions de rendu et les états numériques frais sont distingués. Ces compteurs ne mesurent pas directement la présentation physique à l'écran.
+\end{tabularx}
+\head{06 \quad Reproduction}
+L'archive comprend le code source, le README, ce rapport et un fichier HTML autonome. Avec Node.js 22+, exécuter les commandes suivantes depuis la racine :
+\begin{quote}\small\ttfamily
+node work/verify-studio.cjs\\
+node work/verify-mobile-playback.cjs
+\end{quote}
+\textbf{Limite scientifique.} WaveG est un outil pédagogique de modèles réduits et de visualisation 3D, pas un solveur électromagnétique 3D intégral. Des mesures sur appareils physiques sont nécessaires avant toute garantie de cadence.
+\footline{2}
+\end{document}
